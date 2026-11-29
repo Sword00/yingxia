@@ -1,0 +1,13 @@
+{
+  "version": "0.9.15",
+  "url": "https://github.com/Sword00/yingxia/releases/download/v0.9.15/yingxia-v0.9.15.zip",
+  "urls": [
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.15/yingxia-v0.9.15.zip",
+    "http://8.210.126.54/fp/fp-0.9.15.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.15/yingxia-v0.9.15.zip"
+  ],
+  "size": 233686684,
+  "sha256": "4a4ebf4d3e05a2730867ab0b23434e553189819383099fbf81f5d80970bdaa40",
+  "date": "2026-11-29",
+  "notes": "更新地址支持多源回退（GitHub / 加速镜像 / 自建镜像）；去掉系统标题栏"
+}
