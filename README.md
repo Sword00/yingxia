@@ -1,0 +1,37 @@
+# 影匣 · 多环境浏览器工作台
+
+一台电脑跑多个彼此隔离的浏览器环境：每个环境独立 Cookie / 存储 / 指纹，各自绑一条代理、各自对齐时区语言。
+Windows 10/11 绿色版，免安装、零依赖，内核随包分发。
+
+## 下载
+
+最新版见 [Releases](https://github.com/Sword00/yingxia/releases) 或官网页（含加速链接）。
+
+- 加速下载：`https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.15/yingxia-v0.9.15.zip`
+- 自建镜像：`http://8.210.126.54/fp/fp-0.9.15.zip`
+
+当前版本 **v0.9.15**，大小 222.9 MB，SHA-256：
+
+```
+4a4ebf4d3e05a2730867ab0b23434e553189819383099fbf81f5d80970bdaa40
+```
+
+## 版本清单
+
+`latest.json` 供客户端检查更新使用（软件里「设置 → 软件更新」）：
+
+```json
+{ "version": "0.9.15", "url": "<主地址>", "urls": ["<回退地址 1>", "..."], "size": 233686684, "sha256": "...", "notes": "..." }
+```
+
+## 快速开始
+
+1. 解压 zip 到任意目录（别放 `C:\Program Files`）
+2. 双击 `FingerprintBrowser.exe`
+3. 用平台账号登录（管理员账号 `Dwcg01`）
+4. 新建环境 / 从平台开户 → 勾选 → 批量启动
+
+## 说明
+
+- 本仓库只放发布产物与版本清单，不含源码与浏览器内核
+- 内核基于开源 fingerprint-chromium（Chromium 148.0.7778.215），第三方许可见安装包内 `THIRD_PARTY_NOTICES.md`
