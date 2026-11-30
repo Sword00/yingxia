@@ -7,13 +7,13 @@ Windows 10/11 绿色版，免安装、零依赖，内核随包分发。
 
 最新版见 [Releases](https://github.com/Sword00/yingxia/releases) 或官网页（含加速链接）。
 
-- 加速下载：`https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.18/yingxia-v0.9.18.zip`
-- 自建镜像：`https://yx.zyxinxi.com/fp/fp-0.9.18.zip`
+- 加速下载：`https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.19/yingxia-v0.9.19.zip`
+- 自建镜像：`https://yx.zyxinxi.com/fp/fp-0.9.19.zip`
 
-当前版本 **v0.9.18**，大小 222.9 MB，SHA-256：
+当前版本 **v0.9.19**，大小 222.9 MB，SHA-256：
 
 ```
-5e1abc4c11b196da1d192d2b0042d5f74cdf3586f37f1b7e77726b5b4534cfb5
+91b72fc8bbbb05c1fa0146c3de6aae733ba2730e068c2f2dc503d47130b6ed5a
 ```
 
 ## 版本清单
@@ -21,7 +21,7 @@ Windows 10/11 绿色版，免安装、零依赖，内核随包分发。
 `latest.json` 供客户端检查更新使用（软件里「设置 → 软件更新」）：
 
 ```json
-{ "version": "0.9.18", "url": "<主地址>", "urls": ["<回退地址 1>", "..."], "size": 233688666, "sha256": "...", "notes": "..." }
+{ "version": "0.9.19", "url": "<主地址>", "urls": ["<回退地址 1>", "..."], "size": 233688623, "sha256": "...", "notes": "..." }
 ```
 
 ## 快速开始
