@@ -1,12 +1,12 @@
 {
-  "version": "0.9.17",
-  "url": "https://yx.zyxinxi.com/fp/fp-0.9.17.zip",
+  "version": "0.9.18",
+  "url": "https://yx.zyxinxi.com/fp/fp-0.9.18.zip",
   "urls": [
-    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.17/yingxia-v0.9.17.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.17/yingxia-v0.9.17.zip"
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.18/yingxia-v0.9.18.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.18/yingxia-v0.9.18.zip"
   ],
-  "size": 233688465,
-  "sha256": "5bf7a588fb67f5500b65f759be5aa67bde2db3d3c27650704b7ef67db43acc59",
-  "date": "2026-11-29",
-  "notes": "不再对外公布管理员账号：官网 / README / 使用说明 / 登录页去掉账号名；管理员名单只存本机设置，首个登录的账号自动成为管理员"
+  "size": 233688666,
+  "sha256": "5e1abc4c11b196da1d192d2b0042d5f74cdf3586f37f1b7e77726b5b4534cfb5",
+  "date": "2026-11-30",
+  "notes": "更新不再要求管理员：本机所有登录账号都能检查、下载、安装新版本（未登录仍拒绝），更新记录里带上操作人"
 }
