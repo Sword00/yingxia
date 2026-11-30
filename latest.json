@@ -1,12 +1,12 @@
 {
-  "version": "0.9.19",
-  "url": "https://yx.zyxinxi.com/fp/fp-0.9.19.zip",
+  "version": "0.9.20",
+  "url": "https://yx.zyxinxi.com/fp/fp-0.9.20.zip",
   "urls": [
-    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.19/yingxia-v0.9.19.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.19/yingxia-v0.9.19.zip"
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.20/yingxia-v0.9.20.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.20/yingxia-v0.9.20.zip"
   ],
-  "size": 233688623,
-  "sha256": "91b72fc8bbbb05c1fa0146c3de6aae733ba2730e068c2f2dc503d47130b6ed5a",
+  "size": 233689232,
+  "sha256": "3701bf3d3eb0aeeec4eeebb00f12e775d9c93ebb369f499bedb24eb731042199",
   "date": "2026-11-30",
-  "notes": "侧边栏底部只留「账号 + 退出」，去掉管理界面 / Local API / 数据目录三行"
+  "notes": "窗口改圆角：Win11 走合成器圆角，Win10 退回窗口区域切角；最大化时自动变直角"
 }
