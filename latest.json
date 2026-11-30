@@ -1,12 +1,12 @@
 {
-  "version": "0.9.18",
-  "url": "https://yx.zyxinxi.com/fp/fp-0.9.18.zip",
+  "version": "0.9.19",
+  "url": "https://yx.zyxinxi.com/fp/fp-0.9.19.zip",
   "urls": [
-    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.18/yingxia-v0.9.18.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.18/yingxia-v0.9.18.zip"
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.19/yingxia-v0.9.19.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.19/yingxia-v0.9.19.zip"
   ],
-  "size": 233688666,
-  "sha256": "5e1abc4c11b196da1d192d2b0042d5f74cdf3586f37f1b7e77726b5b4534cfb5",
+  "size": 233688623,
+  "sha256": "91b72fc8bbbb05c1fa0146c3de6aae733ba2730e068c2f2dc503d47130b6ed5a",
   "date": "2026-11-30",
-  "notes": "更新不再要求管理员：本机所有登录账号都能检查、下载、安装新版本（未登录仍拒绝），更新记录里带上操作人"
+  "notes": "侧边栏底部只留「账号 + 退出」，去掉管理界面 / Local API / 数据目录三行"
 }
