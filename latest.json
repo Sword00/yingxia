@@ -1,12 +1,12 @@
 {
-  "version": "0.9.20",
-  "url": "https://yx.zyxinxi.com/fp/fp-0.9.20.zip",
+  "version": "0.9.21",
+  "url": "https://yx.zyxinxi.com/fp/fp-0.9.21.zip",
   "urls": [
-    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.20/yingxia-v0.9.20.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.20/yingxia-v0.9.20.zip"
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.21/yingxia-v0.9.21.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.21/yingxia-v0.9.21.zip"
   ],
-  "size": 233689232,
-  "sha256": "3701bf3d3eb0aeeec4eeebb00f12e775d9c93ebb369f499bedb24eb731042199",
+  "size": 233692718,
+  "sha256": "6625ec86377dd735a5d28eae01b2ff7c2938ed6c5ccd9868d4049713d855b0bd",
   "date": "2026-11-30",
-  "notes": "窗口改圆角：Win11 走合成器圆角，Win10 退回窗口区域切角；最大化时自动变直角"
+  "notes": "云枢 Key 不再需要每台电脑配：用平台账号登录影匣即自动取平台（管理员）的 Key，取不到再走营销站网关兜底"
 }
