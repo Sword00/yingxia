@@ -8,7 +8,7 @@ Windows 10/11 绿色版，免安装、零依赖，内核随包分发。
 最新版见 [Releases](https://github.com/Sword00/yingxia/releases) 或官网页（含加速链接）。
 
 - 加速下载：`https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip`
-- 自建镜像：`https://yx.zyxinxi.com/fp/fp-0.9.23.zip`
+- GitHub 官方源：`https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip`
 
 当前版本 **v0.9.23**，大小 222.9 MB，SHA-256：
 
@@ -21,7 +21,7 @@ e1096421bf4244921bea36be5dc979d54ae52f041c4075594804eccbb8f2e181
 `latest.json` 供客户端检查更新使用（软件里「设置 → 软件更新」）：
 
 ```json
-{ "version": "0.9.23", "url": "<主地址>", "urls": ["<回退地址 1>", "..."], "size": 233698003, "sha256": "...", "notes": "..." }
+{ "version": "0.9.23", "url": "<GitHub 加速地址>", "urls": ["<回退地址 1>", "..."], "size": 233698003, "sha256": "...", "notes": "..." }
 ```
 
 ## 快速开始
