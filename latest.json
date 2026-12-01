@@ -1,12 +1,12 @@
 {
-  "version": "0.9.23",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip",
+  "version": "0.9.24",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.24/yingxia-v0.9.24.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.9.24/yingxia-v0.9.24.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.24/yingxia-v0.9.24.zip"
   ],
-  "size": 233698003,
-  "sha256": "e1096421bf4244921bea36be5dc979d54ae52f041c4075594804eccbb8f2e181",
+  "size": 233698402,
+  "sha256": "532c0fb62c9143f91e0eb15a75f105a93908fee7ddd4549bf979254ec4a770e1",
   "date": "2026-12-01",
-  "notes": "同步优化：输入框改成输入完再整段写入，不再抢焦点不丢字；点击按元素定位"
+  "notes": "安装包只走 GitHub（官方源+两个加速镜像），不再传自建镜像；发版一分钟内完成"
 }
