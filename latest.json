@@ -1,12 +1,12 @@
 {
-  "version": "0.9.25",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.25/yingxia-v0.9.25.zip",
+  "version": "0.9.26",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.26/yingxia-v0.9.26.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.9.25/yingxia-v0.9.25.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.25/yingxia-v0.9.25.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.9.26/yingxia-v0.9.26.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.26/yingxia-v0.9.26.zip"
   ],
-  "size": 233698491,
-  "sha256": "e2836fde12d1f6a4cfc28d42de969f64128332233d205d08a57fb437157b7e5a",
+  "size": 233699897,
+  "sha256": "6b246c4bbcb8a2d89126bdb50867ea4a6a3a49e855fcc52e057a54eee0a9fe38",
   "date": "2026-12-01",
-  "notes": "v0.9.25"
+  "notes": "修复同一页面多个注入脚本只跑第一个（标记改成每个应用独立）；回滚按备份时间戳取最新，不再被 0.9.9 这类版本号压过；写设置接口补管理员校验，成员不能自封管理员"
 }
