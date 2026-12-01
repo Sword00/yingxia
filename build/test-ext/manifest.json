@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "PB Test Ext",
+  "version": "1.0",
+  "background": { "service_worker": "bg.js" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["cs.js"], "run_at": "document_start" }
+  ]
+}

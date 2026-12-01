@@ -1,0 +1,17 @@
+# 运行时数据与产物：都不属于源码
+node_modules/
+data/
+*.log
+tmp_*
+
+# 构建产物：dist 里是可运行目录 + 旧安装包（4 GB 级）
+dist/
+
+# 浏览器内核：随包分发，不进源码仓库
+kernel/
+kernel-150-bak/
+runtime/
+
+# 本机凭据
+data/deploy.token
+.env

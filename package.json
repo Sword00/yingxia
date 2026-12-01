@@ -1,0 +1,15 @@
+{
+  "name": "yingxia",
+  "version": "0.9.25",
+  "private": true,
+  "description": "影匣：本地多环境浏览器工作台（环境隔离 + 代理转发 + 指纹画像 + AdsPower 兼容 Local API）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "selftest": "node tools/selftest.js --all"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "displayName": "影匣"
+}

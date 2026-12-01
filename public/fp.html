@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>环境指纹</title>
+  <style>
+    :root { --bg:#0f1115; --panel:#161922; --border:#262c38; --text:#e7eaf0; --muted:#8b94a7; --ok:#2ecc71; --warn:#f5a524; --blue:#4c8dff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text);
+      font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif; padding:26px 30px; }
+    h1 { font-size:17px; margin:0 0 4px; }
+    .sub { color:var(--muted); font-size:12.5px; margin-bottom:16px; }
+    .bar { display:flex; gap:8px; margin-bottom:18px; }
+    button { background:#1c2029; border:1px solid var(--border); color:var(--text);
+      border-radius:8px; padding:7px 14px; cursor:pointer; font-size:13px; }
+    button:hover { border-color:#3a4354; background:#232834; }
+    button.primary { background:#4c8dff; border-color:#4c8dff; color:#fff; }
+
+    /* ---------- 当前出口（大卡片） ---------- */
+    .egress { position:relative; overflow:hidden; margin-bottom:20px; padding:20px 24px 18px;
+      background:linear-gradient(135deg,#182338 0%,#131824 55%,#12161f 100%);
+      border:1px solid #2b3a55; border-radius:14px;
+      box-shadow:0 6px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+    .egress::after { content:''; position:absolute; right:-70px; top:-80px; width:240px; height:240px;
+      background:radial-gradient(circle,rgba(76,141,255,.22),transparent 68%); pointer-events:none; }
+    .eg-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .eg-label { font-size:12px; letter-spacing:1.2px; color:#93a0b8; text-transform:uppercase; }
+    .eg-state { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+    .eg-ip { margin-top:6px; font:700 36px/1.18 "Cascadia Code",Consolas,monospace; letter-spacing:.5px;
+      color:#fff; word-break:break-all; }
+    .eg-ip.pending { color:#7f8aa3; font-size:24px; font-weight:600; }
+    .eg-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .chip { background:#0d1320; border:1px solid #24314a; border-radius:10px; padding:8px 14px; min-width:140px; }
+    .chip .ck { font-size:11.5px; color:#7f8aa3; letter-spacing:.3px; }
+    .chip .cv { font:600 16px/1.4 "Cascadia Code",Consolas,monospace; color:#e7eaf0; word-break:break-all; }
+    .chip.zip { border-color:rgba(245,165,36,.45); background:rgba(245,165,36,.07); min-width:120px; }
+    .chip.zip .cv { font-size:26px; color:#ffd08a; letter-spacing:1px; }
+    .eg-foot { margin-top:12px; font-size:12px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap; }
+    .eg-foot b { color:#b9c4d6; font-weight:600; }
+    .eg-hint { margin-top:12px; font-size:12.5px; color:#ffd08a; background:rgba(245,165,36,.08);
+      border:1px solid rgba(245,165,36,.25); border-radius:8px; padding:8px 12px; }
+    .eg-hint b { color:#fff; font-weight:600; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+    .card h2 { font-size:12px; color:var(--muted); font-weight:500; margin:0 0 10px; letter-spacing:.4px; }
+    .row { display:flex; justify-content:space-between; gap:14px; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,.04); }
+    .row:last-child { border-bottom:0; }
+    .k { color:var(--muted); white-space:nowrap; font-size:12.5px; }
+    .v { font-family:"Cascadia Code",Consolas,monospace; font-size:12px; text-align:right;
+      word-break:break-all; max-width:70%; }
+    .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px;
+      border:1px solid rgba(46,204,113,.35); background:rgba(46,204,113,.1); color:#7ee2a8; }
+    .badge.warn { border-color:rgba(245,165,36,.35); background:rgba(245,165,36,.1); color:#ffd08a; }
+    .badge.gray { border-color:rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:#a9b3c4; }
+    .mono { font-family:"Cascadia Code",Consolas,monospace; }
+    #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#22293a;
+      border:1px solid #33405a; padding:8px 16px; border-radius:8px; opacity:0; transition:.2s; }
+    #toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+  <h1 id="title">环境指纹</h1>
+  <div class="sub" id="sub">这个页面运行在当前环境自己的浏览器里，下面全部是它<b>真实报出来</b>的值。</div>
+
+  <!-- 当前出口：IP / 地区 / 邮编（大号显示） -->
+  <div class="egress" id="egress">
+    <div class="eg-head">
+      <span class="eg-label">当前出口 · 代理 IP</span>
+      <span class="eg-state" id="eg-state"></span>
+    </div>
+    <div class="eg-ip pending" id="eg-ip">查询中…</div>
+    <div class="eg-chips">
+      <div class="chip"><div class="ck">地区</div><div class="cv" id="eg-region">—</div></div>
+      <div class="chip zip"><div class="ck">邮编</div><div class="cv" id="eg-zip">—</div></div>
+      <div class="chip"><div class="ck">运营商</div><div class="cv" id="eg-isp">—</div></div>
+      <div class="chip"><div class="ck">出口时区</div><div class="cv" id="eg-tz">—</div></div>
+    </div>
+    <div class="eg-foot" id="eg-note"></div>
+    <div class="eg-hint" id="eg-hint" hidden></div>
+  </div>
+
+  <div class="bar">
+    <button class="primary" onclick="refreshAll()">重新检测</button>
+    <button onclick="copyAll()">复制为文本</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const QS = new URLSearchParams(location.search);
+
+/* 常见国家/地区的中文名（没有的显示代码本身） */
+const CN = {
+  US:'美国', CA:'加拿大', MX:'墨西哥', BR:'巴西', AR:'阿根廷', CL:'智利', CO:'哥伦比亚',
+  GB:'英国', IE:'爱尔兰', DE:'德国', FR:'法国', IT:'意大利', ES:'西班牙', PT:'葡萄牙',
+  NL:'荷兰', BE:'比利时', CH:'瑞士', AT:'奥地利', SE:'瑞典', NO:'挪威', DK:'丹麦', FI:'芬兰',
+  PL:'波兰', CZ:'捷克', RO:'罗马尼亚', UA:'乌克兰', RU:'俄罗斯', TR:'土耳其',
+  AU:'澳大利亚', NZ:'新西兰', JP:'日本', KR:'韩国', CN:'中国', HK:'中国香港', TW:'中国台湾',
+  SG:'新加坡', MY:'马来西亚', TH:'泰国', VN:'越南', ID:'印尼', PH:'菲律宾', IN:'印度',
+  PK:'巴基斯坦', BD:'孟加拉', AE:'阿联酋', SA:'沙特', IL:'以色列', ZA:'南非', NG:'尼日利亚', EG:'埃及',
+};
+let eg = null; // 最近一次成功拿到的出口信息
+
+/* ---------------- 当前出口 ---------------- */
+function ccName(cc) {
+  const k = String(cc || '').toUpperCase();
+  return CN[k] || k || '';
+}
+
+/** 先用 URL 里带的代理记录渲染一次（保证打开就有东西看） */
+function renderEgress(data, { live, note, noteTone }) {
+  eg = data;
+  const ipEl = $('#eg-ip');
+  ipEl.textContent = data.ip || '未知';
+  ipEl.className = 'eg-ip' + (data.ip ? '' : ' pending');
+
+  const loc = [ccName(data.cc), data.region, data.city].filter(Boolean).join(' · ');
+  $('#eg-region').textContent = loc || '—';
+  $('#eg-zip').textContent = data.zip || '—';
+  $('#eg-isp').textContent = data.isp || '—';
+  $('#eg-tz').textContent = data.tz || '—';
+
+  // 状态徽标
+  const badges = [];
+  const cachedIp = QS.get('ip') || '';
+  if (data.proxy === false) {
+    badges.push('<span class="badge gray">未绑定代理 · 直连出口</span>');
+  } else if (live && cachedIp) {
+    badges.push(data.ip === cachedIp
+      ? '<span class="badge">与代理记录一致</span>'
+      : '<span class="badge warn">与代理记录不符（可能已轮换）</span>');
+  } else if (cachedIp) {
+    badges.push('<span class="badge gray">缓存值 · 未实时验证</span>');
+  }
+  // ip-api 的 hosting 标记只作参考（住宅 ISP 段有时也会被标），所以用中性灰、写明来源
+  if (data.dc) badges.push('<span class="badge gray">ip-api 标记：机房 / 代理</span>');
+  const pageTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const tzMismatch = !!(live && data.tz && data.tz !== pageTz);
+  if (live && data.tz) {
+    badges.push(tzMismatch
+      ? `<span class="badge warn">出口时区 ≠ 本环境（${esc(pageTz)}）</span>`
+      : '<span class="badge">出口时区与本环境一致</span>');
+  }
+  $('#eg-state').innerHTML = badges.join('');
+
+  // 时区不一致时给一句能直接照做的提示（启动时会自动对齐）
+  const hintEl = $('#eg-hint');
+  if (tzMismatch) {
+    hintEl.hidden = false;
+    hintEl.innerHTML = data.alignTz === false
+      ? `出口时区是 <b>${esc(data.tz)}</b>，本环境是 <b>${esc(pageTz)}</b> —— 自动对齐已在「设置 → 行为」里关闭，需要手动改环境时区。`
+      : `出口时区是 <b>${esc(data.tz)}</b>，本环境是 <b>${esc(pageTz)}</b> —— <b>重启这个环境</b>后会自动改成出口时区（设置 → 行为 可关闭）。`;
+  } else {
+    hintEl.hidden = true;
+    hintEl.innerHTML = '';
+  }
+
+  const px = QS.get('px') || '';
+  const parts = [];
+  if (px) parts.push('代理：<b>' + esc(px) + '</b>');
+  if (note) {
+    const color = noteTone === 'muted' ? '#a9b3c4' : '#ffd08a';
+    parts.push('<span style="color:' + color + '">' + esc(note) + '</span>');
+  } else {
+    parts.push(live ? '实时查询：<b>已通过这条代理发出</b>' : '来源：<b>代理记录（缓存）</b>');
+  }
+  $('#eg-note').innerHTML = parts.join(' &nbsp;·&nbsp; ');
+
+  // 指纹卡片里的「语言与时区」后面补一条出口信息，复制文本也带上
+  window.__egressReport =
+    '当前出口\n' +
+    '  IP:   ' + (data.ip || '—') + '\n' +
+    '  地区: ' + (loc || '—') + '\n' +
+    '  邮编: ' + (data.zip || '—') + '\n' +
+    '  运营商: ' + (data.isp || '—') + '\n' +
+    '  时区: ' + (data.tz || '—') + '\n' +
+    '  来源: ' + (live ? '实时查询' : '代理记录缓存');
+}
+
+function fromQuery() {
+  const cc = QS.get('cc') || '';
+  return {
+    ip: QS.get('ip') || '',
+    cc,
+    region: QS.get('rn') || '',
+    city: QS.get('city') || '',
+    zip: QS.get('zip') || '',
+    isp: QS.get('isp') || '',
+    tz: '',
+    dc: QS.get('dc') === '1',
+  };
+}
+
+async function fetchJson(url, ms = 8000) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(url, { cache: 'no-store', signal: ctl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** 实时查询：交给本机服务端做（它走这条环境的代理，出口和浏览器一致）
+ *  为什么不直接在页面里调 ipwho.is / ipapi.co：
+ *    · 这两个接口对机房 IP 会直接 429 / 403，成功率不可靠；
+ *    · 服务端查完还能顺手把地区/邮编写回代理记录，代理列表也跟着更新。 */
+async function liveEgress() {
+  const env = QS.get('env') || QS.get('id') || '';
+  if (!env) throw new Error('缺少环境参数');
+  const r = await fetchJson('/api/fp/egress?env=' + encodeURIComponent(env), 30000);
+  const d = r && r.data;
+  if (!d || !d.ip) throw new Error((r && r.error) || '服务端没拿到出口信息');
+  return {
+    ip: d.ip,
+    cc: d.cc || '',
+    region: d.region || '',
+    city: d.city || '',
+    zip: d.zip || '',
+    isp: d.isp || '',
+    tz: d.tz || '',
+    dc: d.hosting === true,
+    source: d.source || 'live',
+    proxy: d.proxy !== false,
+    proxyName: d.name || '',
+    alignTz: d.align_tz !== false,
+    error: d.error || '',
+  };
+}
+
+async function loadEgress() {
+  const cached = fromQuery();
+  renderEgress(cached, { live: false });
+  $('#eg-state').innerHTML = '<span class="badge gray">正在通过代理查询…</span>';
+  try {
+    const d = await liveEgress();
+    const merged = { ...d, dc: d.dc || cached.dc };
+    if (d.source === 'cache' && d.error) {
+      // 代理不通 / 查不到：退回代理记录里的值，并说明原因
+      renderEgress({ ...cached, ...pick(d), dc: merged.dc }, { live: false, note: '实时查询失败：' + d.error });
+    } else if (!d.proxy) {
+      renderEgress(merged, { live: true, note: '未绑定代理 · 显示本机出口', noteTone: 'muted' });
+    } else if (d.source === 'cache') {
+      renderEgress(merged, { live: true, note: '复用 5 分钟内的查询结果', noteTone: 'muted' });
+    } else {
+      renderEgress(merged, { live: true });
+    }
+  } catch (e) {
+    renderEgress(cached, { live: false, note: e.message });
+  }
+}
+
+/** 只挑出口字段（服务端返回的其它字段不进渲染） */
+function pick(d) {
+  return {
+    ip: d.ip || '', cc: d.cc || '', region: d.region || '', city: d.city || '',
+    zip: d.zip || '', isp: d.isp || '', tz: d.tz || '',
+  };
+}
+
+/* ---------------- 指纹 ---------------- */
+function canvasHash() {
+  try {
+    const c = document.createElement('canvas');
+    c.width = 220; c.height = 30;
+    const x = c.getContext('2d');
+    x.textBaseline = 'top'; x.font = '14px Arial';
+    x.fillStyle = '#f60'; x.fillRect(0, 0, 220, 30);
+    x.fillStyle = '#069'; x.fillText('fingerprint', 2, 2);
+    const d = x.getImageData(0, 0, 220, 30).data;
+    let h = 0;
+    for (let i = 0; i < d.length; i += 4) h = ((h << 5) - h + d[i] + d[i + 1] * 3 + d[i + 2] * 7) | 0;
+    return (h >>> 0).toString(16);
+  } catch (e) { return 'ERR'; }
+}
+
+function hasFont(font) {
+  try {
+    const c = document.createElement('canvas').getContext('2d');
+    const t = 'mmmmmmmmmmlli';
+    const w = (f) => { c.font = '72px ' + f; return c.measureText(t).width; };
+    return w("'" + font + "', monospace") !== w('monospace');
+  } catch (e) { return false; }
+}
+
+async function render() {
+  const env = QS.get('env') || '';
+  if (env) { $('#title').textContent = '环境指纹 · ' + env; document.title = '环境指纹 · ' + env; }
+
+  let glV = '', glR = '';
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    glV = ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : (gl ? gl.getParameter(gl.VENDOR) : '');
+    glR = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : (gl ? gl.getParameter(gl.RENDERER) : '');
+  } catch (e) {}
+
+  let brands = '';
+  try {
+    if (navigator.userAgentData) {
+      brands = navigator.userAgentData.brands.map(b => b.brand + ' ' + b.version).join(' | ');
+    }
+  } catch (e) {}
+
+  const h1 = canvasHash();
+  const h2 = canvasHash();
+
+  let audio = '';
+  try {
+    const off = new OfflineAudioContext(1, 44100, 44100);
+    const osc = off.createOscillator(); osc.type = 'triangle'; osc.frequency.value = 10000;
+    const comp = off.createDynamicsCompressor();
+    osc.connect(comp); comp.connect(off.destination); osc.start(0);
+    const buf = await off.startRendering();
+    const d = buf.getChannelData(0);
+    let s = 0; for (let i = 4500; i < 5000; i++) s += Math.abs(d[i]);
+    audio = s.toFixed(6);
+  } catch (e) { audio = 'ERR'; }
+
+  const fonts = ['Arial','Calibri','Consolas','Segoe UI','Microsoft YaHei','SimSun','Tahoma','Verdana',
+                 'Helvetica','Menlo','PingFang SC','Noto Sans','Ubuntu','DejaVu Sans'].filter(hasFont);
+
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const groups = [
+    ['基本信息', [
+      ['User-Agent', navigator.userAgent],
+      ['UA-CH 品牌', brands || '—'],
+      ['平台', navigator.platform],
+      ['webdriver', String(navigator.webdriver)],
+    ]],
+    ['语言与时区', [
+      ['语言', navigator.language],
+      ['语言列表', (navigator.languages || []).join(', ')],
+      ['时区', tz],
+      ['时区偏移', String(new Date().getTimezoneOffset()) + ' 分钟'],
+      ['Date.toString', new Date(1700000000000).toString()],
+    ]],
+    ['硬件与屏幕', [
+      ['CPU 核数', String(navigator.hardwareConcurrency)],
+      ['内存 (GB)', String(navigator.deviceMemory)],
+      ['屏幕', screen.width + ' × ' + screen.height],
+      ['可用区域', screen.availWidth + ' × ' + screen.availHeight],
+      ['色深', screen.colorDepth + ' bit'],
+      ['像素比', String(devicePixelRatio)],
+      ['窗口内尺寸', innerWidth + ' × ' + innerHeight],
+    ]],
+    ['图形', [
+      ['WebGL 厂商', glV || '—'],
+      ['WebGL 渲染器', glR || '—'],
+      ['Canvas 哈希', h1],
+      ['Canvas 稳定', h1 === h2 ? '两次一致' : '不一致（异常）'],
+    ]],
+    ['其它', [
+      ['Audio 指纹', audio],
+      ['检测到的字体', fonts.join(', ') || '—'],
+      ['插件数', String(navigator.plugins ? navigator.plugins.length : -1)],
+    ]],
+  ];
+
+  $('#grid').innerHTML = groups.map(([title, rows]) => `
+    <div class="card">
+      <h2>${esc(title)}</h2>
+      ${rows.map(([k, v]) => `<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}
+    </div>`).join('');
+
+  const ok = h1 === h2 && navigator.webdriver === false;
+  $('#sub').innerHTML = ok
+    ? '<span class="badge">指纹正常 · Canvas 稳定 · webdriver=false</span>'
+    : '<span class="badge warn">有异常项，请检查</span>';
+
+  window.__fpReport = groups.map(([t, rows]) =>
+    t + '\n' + rows.map(([k, v]) => '  ' + k + ': ' + v).join('\n')).join('\n\n');
+}
+
+function refreshAll() {
+  loadEgress();
+  render();
+}
+
+function copyAll() {
+  const text = ($('#title').textContent) + '\n\n'
+    + (window.__egressReport ? window.__egressReport + '\n\n' : '')
+    + (window.__fpReport || '');
+  navigator.clipboard.writeText(text).then(() => toast('已复制'), () => toast('复制失败'));
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'show';
+  setTimeout(() => { t.className = ''; }, 1500);
+}
+
+loadEgress();
+render();
+</script>
+</body>
+</html>
