@@ -1,12 +1,12 @@
 {
-  "version": "0.9.22",
-  "url": "https://yx.zyxinxi.com/fp/fp-0.9.22.zip",
+  "version": "0.9.23",
+  "url": "https://yx.zyxinxi.com/fp/fp-0.9.23.zip",
   "urls": [
-    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.22/yingxia-v0.9.22.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.22/yingxia-v0.9.22.zip"
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.23/yingxia-v0.9.23.zip"
   ],
-  "size": 233694171,
-  "sha256": "b485b333871a66a0bcb0af48422a91476401a90d23fa5494dcdde51131e75c4c",
+  "size": 233698003,
+  "sha256": "e1096421bf4244921bea36be5dc979d54ae52f041c4075594804eccbb8f2e181",
   "date": "2026-12-01",
-  "notes": "修复同步操作点链接后目标窗口出现空白页：新标签按真实地址直接打开；目标窗口跳转不再被误当同步指令"
+  "notes": "同步优化：输入框改成输入完再整段写入，不再抢焦点不丢字；点击按元素定位；发布流程改进"
 }
