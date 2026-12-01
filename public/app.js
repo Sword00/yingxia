@@ -1116,14 +1116,19 @@ async function syncModal() {
       <div style="line-height:2.1">
         主控：<b>${esc(nameOf(st.master))}</b><br />
         目标：${st.targets.map((id) => esc(nameOf(id))).join('、')}<br />
-        <span class="muted">已同步：</span>事件 <span class="mono">${st.events}</span> ·
+        <span class="muted">已同步：</span>鼠标 <span class="mono">${st.mouse_events || 0}</span> ·
+        事件 <span class="mono">${st.events}</span> ·
         跳转 <span class="mono">${st.nav_synced || 0}</span> ·
         新标签 <span class="mono">${st.tabs_synced || 0}</span> ·
         弹窗 <span class="mono">${st.dialogs_synced || 0}</span>
         ${st.dialog_open ? '<br /><span class="pill warn" style="margin-top:6px">有窗口正被弹窗挡住</span>' : ''}
+        ${st.whole_window ? '' : '<br /><span class="pill warn" style="margin-top:6px">同步代理未运行，鼠标同步不可用</span>'}
+        ${st.last_error ? `<br /><span class="muted">${esc(st.last_error)}</span>` : ''}
       </div>
       <div class="hint" style="margin-top:14px">
-        在主控窗口里操作，其他窗口会跟着执行。<br />
+        在主控窗口里操作，其他窗口会原样执行：鼠标位置、点击、滚动、输入的文字（含输入法）都逐字跟随。<br />
+        开同步时会把各窗口尺寸对齐，坐标才不会偏。<br />
+        浏览器自身的工具栏、标签栏只能同步点击，地址栏打字同步不了；但地址栏跳转到哪个网址会同步过去。<br />
         弹窗（alert / confirm / 离开确认）会同步你的「确定/取消」选择；
         如果某个窗口的弹窗没被关掉，点下面的「关闭所有弹窗」。
       </div>`, `
