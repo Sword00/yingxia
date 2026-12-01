@@ -96,6 +96,10 @@ class SyncAgent
     static long forwarded = 0;
     static int deadTicks = 0;
     static DateTime lastMove = DateTime.MinValue;
+    static readonly object wheelLock = new object();
+    static int wheelSum = 0;
+    static int wheelX = 0, wheelY = 0;
+    static DateTime wheelAt = DateTime.MinValue;
     static DateTime lastClick = DateTime.MinValue;
     static int lastClickX = -9999, lastClickY = -9999;
     static int clickSeq = 1;
@@ -268,6 +272,12 @@ class SyncAgent
         };
         t.Start();
 
+        // 滚轮要跟手：主循环 250ms 太慢，单独用 30ms 的计时器把累加的刻度发出去
+        System.Windows.Forms.Timer wt = new System.Windows.Forms.Timer();
+        wt.Interval = 30;
+        wt.Tick += delegate { FlushWheel(); };
+        wt.Start();
+
         Application.Run(f);
         if (hookId != IntPtr.Zero) UnhookWindowsHookEx(hookId);
     }
@@ -328,6 +338,28 @@ class SyncAgent
             // 保持原有位置，只改大小；不激活窗口，避免抢焦点
             SetWindowPos(h, IntPtr.Zero, wr.Left, wr.Top, wantW, wantH, SWP_NOZORDER | SWP_NOACTIVATE);
         }
+    }
+
+    /// <summary>滚轮静默 30ms 后把累加的刻度合成一次发出</summary>
+    static void FlushWheel()
+    {
+        int sum, x, y;
+        lock (wheelLock)
+        {
+            if (wheelSum == 0 || (DateTime.Now - wheelAt).TotalMilliseconds < 30) return;
+            sum = wheelSum; x = wheelX; y = wheelY;
+            wheelSum = 0;
+        }
+        if (y < 0) return;
+        StringBuilder sb = new StringBuilder(96);
+        sb.Append("{\"t\":\"m\",\"a\":\"wheel\"");
+        sb.Append(",\"x\":").Append(x);
+        sb.Append(",\"y\":").Append(y);
+        // 一格滚轮 ≈ 100 像素，与 Chromium 的换算一致
+        sb.Append(",\"dy\":").Append(-sum * 100);
+        sb.Append('}');
+        Emit(sb.ToString());
+        forwarded++;
     }
 
     static void LoadConfig()
@@ -421,13 +453,28 @@ class SyncAgent
 
     static void Forward(int msg, POINT client, uint mouseData)
     {
+        // 滚轮在钩子里是逐刻度来的，自由滚动鼠标一次轻拨会连发十几到几十下；
+        // 原样转发到目标端就是一屏到底。这里先累加，静默 30ms 后由 FlushWheel 合成一次发出。
+        if (msg == WM_MOUSEWHEEL)
+        {
+            short notches = (short)((mouseData >> 16) & 0xFFFF);
+            lock (wheelLock)
+            {
+                wheelSum += notches;
+                wheelX = client.x;
+                wheelY = client.y - chromeHeight;
+                wheelAt = DateTime.Now;
+            }
+            return;
+        }
+
         // 工具栏/标签栏区域（页面之上那一条）浏览器 UI 只认窗口消息，用 PostMessage 复制；
         // 页面区域交给主进程走 CDP，坐标原样复用。
         if (client.y < chromeHeight)
         {
             // 界面区域整条都落在浏览器 UI 上，lparam 直接用客户区坐标，不需要再减界面高度
             IntPtr lparam = (IntPtr)((client.y << 16) | (client.x & 0xFFFF));
-            IntPtr wparam = (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN) ? (IntPtr)1 : (msg == WM_MOUSEWHEEL ? (IntPtr)(int)mouseData : IntPtr.Zero);
+            IntPtr wparam = (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN) ? (IntPtr)1 : IntPtr.Zero;
             for (int i = 0; i < targetHwnds.Count; i++)
                 PostMessage(targetHwnds[i], (uint)msg, wparam, lparam);
             // 主进程据此跳过，避免同一次动作被页面侧再打一遍
@@ -435,22 +482,17 @@ class SyncAgent
             return;
         }
 
+        // 滚轮在上面已经累加、由 FlushWheel 单独发出，走不到这里
         string a;
         if (msg == WM_MOUSEMOVE) a = "move";
         else if (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN) a = "down";
-        else if (msg == WM_LBUTTONUP || msg == WM_RBUTTONUP) a = "up";
-        else a = "wheel";
+        else a = "up";
         StringBuilder sb = new StringBuilder(96);
         sb.Append("{\"t\":\"m\",\"a\":\"").Append(a).Append('"');
         sb.Append(",\"x\":").Append(client.x);
         sb.Append(",\"y\":").Append(client.y - chromeHeight);
         if (msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP) sb.Append(",\"b\":2");
         else if (msg == WM_LBUTTONDOWN || msg == WM_LBUTTONUP) sb.Append(",\"b\":0");
-        if (msg == WM_MOUSEWHEEL)
-        {
-            short notches = (short)((mouseData >> 16) & 0xFFFF);
-            sb.Append(",\"dy\":").Append(-(int)notches * 100);
-        }
         else if (msg == WM_LBUTTONDOWN)
         {
             // 双击必须带上正确的 clickCount，否则目标页面只当成两次单击
