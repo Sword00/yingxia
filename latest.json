@@ -1,12 +1,12 @@
 {
-  "version": "0.9.21",
-  "url": "https://yx.zyxinxi.com/fp/fp-0.9.21.zip",
+  "version": "0.9.22",
+  "url": "https://yx.zyxinxi.com/fp/fp-0.9.22.zip",
   "urls": [
-    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.21/yingxia-v0.9.21.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.9.21/yingxia-v0.9.21.zip"
+    "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.9.22/yingxia-v0.9.22.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.9.22/yingxia-v0.9.22.zip"
   ],
-  "size": 233692718,
-  "sha256": "6625ec86377dd735a5d28eae01b2ff7c2938ed6c5ccd9868d4049713d855b0bd",
-  "date": "2026-11-30",
-  "notes": "云枢 Key 不再需要每台电脑配：用平台账号登录影匣即自动取平台（管理员）的 Key，取不到再走营销站网关兜底"
+  "size": 233694171,
+  "sha256": "b485b333871a66a0bcb0af48422a91476401a90d23fa5494dcdde51131e75c4c",
+  "date": "2026-12-01",
+  "notes": "修复同步操作点链接后目标窗口出现空白页：新标签按真实地址直接打开；目标窗口跳转不再被误当同步指令"
 }
