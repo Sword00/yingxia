@@ -639,8 +639,7 @@ GET …/latest.json
 ### 发布新版本（一条命令）
 
 ```powershell
-$env:PB_SSH_PASS = "服务器密码"     # 有 ssh 密钥就不用设
-node tools/publish-update.js --version 0.9.24 --notes "修了 XX"
+node tools/publish-update.js --version 0.9.26 --notes "修了 XX"
 ```
 
 它会：升版本 → sync → check → 打包 → **传 GitHub Release** → 传 `latest.json`（几十 KB）→ 同步官网页 → 回读确认。
@@ -650,11 +649,29 @@ node tools/publish-update.js --version 0.9.24 --notes "修了 XX"
 
 | 参数 | 用途 |
 |---|---|
-| `--dry-run` | 只打印会做什么 |
+| `--dry-run` | 只打印会做什么，并把官网页渲染结果写到 `%TEMP%\site-preview-<版本>.html` 供预览 |
 | `--no-build` | 不重新打包，用现有 dist 里的 zip |
 | `--only=github` / `--only=mirror` | 只发其中一半（可重试，不重复传） |
+| `--site=<路径>` | 用别的官网页副本（默认仓库里的 `docs/index.html`） |
+
+发版脚本做的几件事，值得记住：
+
+- **同版本重发**：GitHub 上已有同名资产时会比对 `sha256`（GitHub 的 asset `digest`），一致就跳过，不一致就删掉重传——否则旧包留着、清单却写着新哈希，客户端校验失败直接拒装；
+- **官网页是仓库里的文件**：`docs/index.html` 既上传到镜像站，也留在仓库里（GitHub Pages 服务 `main` 的 `docs/`），所以发完版记得 `git commit`；
+- **更新日志自动维护**：按版本号插入/更新，重发同一版不会产生重复行，也不会改动历史行；
+- **回读会验官网页**：徽标版本、SHA-256、更新日志里有没有这一版，对不上就报错退出（以前只验清单，页面停在上个版本没人发现）。
 
 服务器目录：`/www/wwwroot/fp-updates/`（nginx 站点，只托管 `index.html` / `fp/latest.json` / `cdn.js` 这些小文件）。
+
+### 源码仓库
+
+```powershell
+git status                  # 看改了什么
+git commit -am "说明"        # 提交（发版后执行，官网页变更也在这个仓库里）
+```
+
+`dist/`、`kernel/`、`kernel-150-bak/`、`data/` 都在 `.gitignore` 里：前者是构建产物（4 GB 级），`data/` 是本机用户数据。
+发版链路上传的是构建产物，与 git 无关——`publish-update.js` 只用 `gh`，不需要 remote。
 
 ---
 
@@ -775,8 +792,8 @@ Get-NetTCPConnection -LocalPort 50325 -State Listen | ForEach-Object { Stop-Proc
 | 0.9.21 | 云枢 Key 不再需要每台电脑配：用平台账号登录影匣即自动取平台（管理员）的 Key，取不到再走营销站网关兜底 |
 | 0.9.22 | 修复同步操作点链接后目标窗口出现空白页：新标签按真实地址直接打开；目标窗口跳转不再被误当同步指令 |
 | 0.9.23 | 同步优化：输入框改成「输入完再整段写入」（不再抢焦点、不丢字）；点击按元素定位而不是死搬坐标；发布脚本改为 GitHub 中转 + 续传，发版从十几分钟降到几分钟 |
-| 0.9.25 | 发布脚本加硬超时与自动重试：ssh 会话偶发挂住（连上了但不返回）时不再干等，超时即断开重试；清单和页面先落 .tmp 再原子替换，并避开 `head` 这类会截断管道、偶发卡住 ssh 的写法 |
 | 0.9.24 | 安装包只走 GitHub（官方源 + gh-proxy / ghfast 加速），不再传自建镜像：服务器上行只有 300 KB/s，放 233 MB 的包只会让用户下十几分钟；镜像站只留清单和官网页，发版从十几分钟降到一分钟内 |
+| 0.9.25 | 发布脚本加硬超时与自动重试：ssh 会话偶发挂住（连上了但不返回）时不再干等，超时即断开重试；清单和页面先落 .tmp 再原子替换，并避开 `head` 这类会截断管道、偶发卡住 ssh 的写法 |
 
 ---
 

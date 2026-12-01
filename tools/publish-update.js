@@ -146,7 +146,14 @@ function githubAssetUrl(version) {
   return `https://github.com/${REPO}/releases/download/v${version}/yingxia-v${version}.zip`;
 }
 
-function publishGithub(version, zip, notes) {
+/** 远端资产的 sha256（GitHub 以 sha256:<hex> 形式给出）；没有则返回空串 */
+function assetDigest(version, asset) {
+  const r = shQuiet('gh', ['api', `repos/${REPO}/releases/tags/v${version}`,
+    '--jq', `.assets[] | select(.name=="${asset}") | .digest`]);
+  return (r.stdout || '').trim().replace(/^sha256:/, '');
+}
+
+function publishGithub(version, zip, notes, sha256) {
   step('发布到 GitHub Release（本机上行快链路）');
   // 已存在就不重复建（可重试）
   const view = shQuiet('gh', ['release', 'view', `v${version}`, '--repo', REPO,
@@ -162,8 +169,16 @@ function publishGithub(version, zip, notes) {
   const names = (view.stdout || '').split(/\r?\n/).filter(Boolean);
   const asset = `yingxia-v${version}.zip`;
   if (names.includes(asset)) {
-    warn(`资产 ${asset} 已在，跳过上传（要重传先 gh release delete-asset）`);
-    return githubAssetUrl(version);
+    // 同版本重发时包可能已被重新打包，旧资产留着会让 sha256 对不上，
+    // 客户端校验失败后直接拒装 —— 必须比对真实摘要，不一致就换掉。
+    const remote = assetDigest(version, asset);
+    if (remote === sha256) {
+      okMsg(`资产 ${asset} 已在且 sha256 一致，跳过上传`);
+      return githubAssetUrl(version);
+    }
+    warn(`资产 ${asset} 的 sha256 与本次打包不一致（远端 ${remote ? remote.slice(0, 16) : '未知'}… 本地 ${sha256.slice(0, 16)}…），换掉重传`);
+    gh(['release', 'delete-asset', `v${version}`, asset, '--repo', REPO, '--yes']);
+    okMsg('旧资产已删除');
   }
   const stage = path.join(os.tmpdir(), `gh-rel-${version}`);
   fs.mkdirSync(stage, { recursive: true });
@@ -255,53 +270,112 @@ function pushManifest(local, version) {
   })();
 }
 
+/** 版本号按数字比较（0.9.9 < 0.9.25，不能按字典序） */
+function cmpVer(a, b) {
+  const x = a.split('.').map(Number);
+  const y = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+}
+
+/**
+ * 把一版写进官网页的更新日志表格：同版本就地更新，新版本按号插入，整体重排。
+ * 幂等——重跑同一版不会产生重复行。
+ */
+function upsertLogRow(text, version, notes, date) {
+  const body = /<tbody>([\s\S]*?)<\/tbody>/.exec(text);
+  if (!body) return null;
+  // 旧脚本留下的嵌套 <td class="v"><td class="v">v0.9.24</td></td>，先拉平
+  const inner = body[1].replace(/<td class="v"><td class="v">(v\d+\.\d+\.\d+)<\/td><\/td>/g, '<td class="v">$1</td>');
+  const RE = /<tr><td class="v">v(\d+\.\d+\.\d+)<\/td><td>([^<]*)<\/td><td>([\s\S]*?)<\/td><\/tr>/g;
+  const rows = [];
+  let m;
+  while ((m = RE.exec(inner))) rows.push({ v: m[1], date: m[2], note: m[3].trim() });
+
+  const hit = rows.find((r) => r.v === version);
+  // 重发同一版又没给说明时，保留原来那行，别把写好的更新日志冲掉
+  const note = String(notes || '').replace(/</g, '&lt;').trim() || (hit ? hit.note : `v${version}`);
+  if (hit) { hit.date = date; hit.note = note; } else rows.push({ v: version, date, note });
+
+  rows.sort((a, b) => cmpVer(b.v, a.v));
+  const out = '\n' + rows
+    .map((r) => `        <tr><td class="v">v${r.v}</td><td>${r.date}</td><td>${r.note}</td></tr>`)
+    .join('\n') + '\n      ';
+  return text.replace(/<tbody>[\s\S]*?<\/tbody>/, `<tbody>${out}</tbody>`);
+}
+
+/** 把版本号、下载链接、大小、SHA、更新日志写进官网页，返回新文本（不落盘、不上传） */
+function renderSite(text, version, size, sha256, notes) {
+  let out = text;
+  // 只改「当前版本」那几处：徽标 + 三个下载链接。
+  // 不能用全局替换，否则会把更新日志里同号的历史行也一起改掉。
+  out = out.replace(/(<span class="badge on">v)\d+\.\d+\.\d+(<\/span>)/, `$1${version}$2`);
+  out = out.replace(/\/download\/v\d+\.\d+\.\d+\/yingxia-v\d+\.\d+\.\d+\.zip/g,
+    `/download/v${version}/yingxia-v${version}.zip`);
+  out = out.replace(/(· )\d+(?:\.\d+)? MB(<\/div>)/g, `$1${mb(size)}$2`);
+  out = out.replace(/(SHA-256\u3000)[a-f0-9]{64}/, `$1${sha256}`);
+  return upsertLogRow(out, version, notes, new Date().toISOString().slice(0, 10)) || out;
+}
+
 function patchSite(version, size, sha256, notes) {
-  if (!fs.existsSync(SITE_PAGE)) return Promise.resolve();
+  if (!fs.existsSync(SITE_PAGE)) {
+    warn(`没找到官网页源文件：${SITE_PAGE}（跳过，安装包和清单不受影响）`);
+    return Promise.resolve();
+  }
   return (async () => {
-    step('同步官网页（版本号 / 下载链接 / SHA / 更新日志）');
+    step('同步官网页（版本号 / 下载链接 / 大小 / SHA / 更新日志）');
     const text = fs.readFileSync(SITE_PAGE, 'utf8');
-    const shaOld = /SHA-256\u3000([a-f0-9]{64})/.exec(text);
-    const verOld = /<span class="badge on">v(\d+\.\d+\.\d+)<\/span>/.exec(text);
-    if (!verOld) { warn('官网页里没找到版本徽标，跳过'); return; }
+    if (!/<span class="badge on">v\d+\.\d+\.\d+<\/span>/.test(text)) {
+      warn('官网页里没找到版本徽标，跳过');
+      return;
+    }
 
-    let out = text;
-    const oldVer = verOld[1];
-    out = out.replace(`<td class="v">v${oldVer}</td>`, '<td class="v">@@KEEP@@</td>');
-    out = out.split(`v${oldVer}`).join(`v${version}`);
-    out = out.split(`fp-${oldVer}.zip`).join(`fp-${version}.zip`);
-    if (shaOld) out = out.replace(shaOld[1], sha256);
-    out = out.replace('@@KEEP@@', `<td class="v">v${oldVer}</td>`);
+    const out = renderSite(text, version, size, sha256, notes);
+    if (!/<tbody>[\s\S]*?<\/tbody>/.test(out)) warn('官网页里没找到更新日志表格，只更新了版本号和下载链接');
 
-    const row = `<tr><td class="v">v${version}</td><td>${new Date().toISOString().slice(0, 10)}</td><td>${
-      String(notes || `v${version}`).replace(/</g, '&lt;')}</td></tr>`;
-    out = out.replace(`<tr><td class="v">v${oldVer}</td>`, `${row}\n      <tr><td class="v">v${oldVer}</td>`);
-
-    const stage = path.join(os.tmpdir(), `site-${version}.html`);
-    fs.writeFileSync(stage, out, 'utf8');
-    const n = await putFile(stage, 'index.html', 'site');
+    // 先写回仓库里的源文件（GitHub Pages 就服务 docs/），再上传到镜像站
+    fs.writeFileSync(SITE_PAGE, out, 'utf8');
+    const n = await putFile(SITE_PAGE, 'index.html', 'site');
     okMsg(`官网页已升到 v${version}（${n} 字节）`);
-    try { fs.unlinkSync(stage); } catch {}
+    okMsg(`仓库源文件已更新：${path.relative(ROOT, SITE_PAGE)}（记得 git commit）`);
   })();
 }
 
 /* ---------------- 6. 回读确认 ---------------- */
 
-async function verifyLive(version) {
+async function verifyLive(version, sha256) {
   step('回读确认');
   const m = await (await fetch(`https://${DOMAIN}/fp/latest.json`, { cache: 'no-store' })).json();
   if (m.version !== version) throw new Error('清单回读不一致：' + JSON.stringify(m).slice(0, 120));
-  okMsg(`清单 version=${m.version}`);
+  if (sha256 && m.sha256 !== sha256) {
+    throw new Error(`清单里的 sha256 和本地包不符：远端 ${String(m.sha256).slice(0, 16)}… 本地 ${sha256.slice(0, 16)}…`);
+  }
+  okMsg(`清单 version=${m.version} sha256=${String(m.sha256).slice(0, 16)}…`);
 
   for (const u of [m.url, ...(m.urls || [])]) {
-    const r = await fetch(u, { method: 'HEAD', redirect: 'follow' });
+    const r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error('下载地址不可用：' + u + ' → ' + r.status);
   }
   okMsg(`${1 + (m.urls || []).length} 个下载地址全部 200`);
+
+  // 官网页也要回读：以前只验清单，页面停在上个版本也不会有人发现
+  const page = await (await fetch(`https://${DOMAIN}/index.html`, { cache: 'no-store' })).text();
+  const badge = /<span class="badge on">v(\d+\.\d+\.\d+)<\/span>/.exec(page);
+  if (!badge) throw new Error('官网页回读没找到版本徽标');
+  if (badge[1] !== version) throw new Error(`官网页徽标还是 v${badge[1]}，应为 v${version}`);
+  const pageSha = /SHA-256\u3000([a-f0-9]{64})/.exec(page);
+  if (sha256 && (!pageSha || pageSha[1] !== sha256)) throw new Error('官网页上的 SHA-256 和本地包不符');
+  if (!page.includes(`<td class="v">v${version}</td>`)) {
+    throw new Error(`官网页更新日志里没有 v${version} 这一行`);
+  }
+  okMsg(`官网页徽标 v${badge[1]}、SHA、更新日志均已同步`);
 }
 
 /* ---------------- 入口 ---------------- */
 
-const SITE_PAGE = path.join(os.tmpdir(), 'yingxia-site', 'index.html');
+// 官网页源文件在仓库里（GitHub Pages 直接服务 main 分支的 docs/），
+// 不再从 %TEMP% 这类一旦清掉就没的地方读。要用别的副本：--site=<路径>
+const SITE_PAGE = val('site', path.join(ROOT, 'docs', 'index.html'));
 
 (async () => {
   if (!ONLY || ONLY === 'github' || ONLY === 'mirror') {
@@ -324,23 +398,36 @@ const SITE_PAGE = path.join(os.tmpdir(), 'yingxia-site', 'index.html');
 
   if (DRY) {
     console.log('\n[dry-run] 会执行：');
-    console.log('  1) gh release create/upload v' + version + '（安装包，约 45s）');
+    console.log('  1) gh release create/upload v' + version + '（安装包，约 45s；已存在则比对 sha256，不一致换掉重传）');
     console.log(`  2) HTTPS PUT latest.json → https://${DOMAIN}/fp/latest.json`);
-    console.log(`  3) HTTPS PUT 官网页 → https://${DOMAIN}/index.html`);
-    console.log(`  4) 回读 https://${DOMAIN}/fp/latest.json`);
+    console.log(`  3) HTTPS PUT 官网页 → https://${DOMAIN}/index.html（源文件 ${path.relative(ROOT, SITE_PAGE)}）`);
+    console.log(`  4) 回读清单、下载地址、官网页版本号与 SHA`);
     console.log('  说明：安装包只放 GitHub；镜像站只托管清单和官网页这些小文件');
+    // 顺带把官网页渲染一遍，能提前发现徽标 / 表格没匹配上这类问题
+    if (fs.existsSync(SITE_PAGE)) {
+      const before = fs.readFileSync(SITE_PAGE, 'utf8');
+      const after = renderSite(before, version, size, sha256, NOTES);
+      const bBadge = /<span class="badge on">v(\d+\.\d+\.\d+)<\/span>/.exec(before);
+      const aBadge = /<span class="badge on">v(\d+\.\d+\.\d+)<\/span>/.exec(after);
+      console.log(`\n[dry-run] 官网页：v${bBadge ? bBadge[1] : '?'} → v${aBadge ? aBadge[1] : '?'}` +
+        `，更新日志 ${(before.match(/<td class="v">v/g) || []).length} → ${(after.match(/<td class="v">v/g) || []).length} 行` +
+        `，体积 ${before.length} → ${after.length}`);
+      const preview = path.join(os.tmpdir(), `site-preview-${version}.html`);
+      fs.writeFileSync(preview, after, 'utf8');
+      console.log(`[dry-run] 预览（未上传）：${preview}`);
+    }
     return;
   }
 
   // 安装包只发 GitHub
-  if (!ONLY || ONLY === 'github') publishGithub(version, zip, NOTES);
+  if (!ONLY || ONLY === 'github') publishGithub(version, zip, NOTES, sha256);
 
   // 镜像站只放清单和页面（两个都是 async：必须 await，否则失败会被上面的 catch 漏掉）
   if (!ONLY || ONLY === 'mirror') {
     await pushManifest(writeManifest(version, size, sha256, NOTES), version);
     await patchSite(version, size, sha256, NOTES);
   }
-  await verifyLive(version);
+  await verifyLive(version, sha256);
 
   console.log(`\n✓ 已发布 v${version}，全程 ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   console.log(`  https://${DOMAIN}/fp/latest.json`);

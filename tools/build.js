@@ -61,6 +61,14 @@ function pkgVersion() {
   return readJson(PKG).version;
 }
 
+/** 按数字比较版本号（0.9.9 < 0.9.25，不能按字典序） */
+function cmpVersion(a, b) {
+  const x = String(a).split('.').map(Number);
+  const y = String(b).split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return (x[i] || 0) - (y[i] || 0);
+  return 0;
+}
+
 function walk(dir, rel = '') {
   const out = [];
   if (!fs.existsSync(dir)) return out;
@@ -429,6 +437,17 @@ function cmdCheck() {
       if (m && m[1] === pkgVersion()) pass(`程序内版本号 ${m[1]}`);
       else fail(`程序内版本号 ${m ? m[1] : '?'} 与 package.json ${pkgVersion()} 不一致`);
     }
+
+    // 官网页源码在仓库里（GitHub Pages 服务 docs/）。这里只查徽标比程序版本旧；
+    // 更新日志是否补全由 publish-update.js 回读时把关（发版时才知道要写什么）。
+    const sitePage = path.join(ROOT, 'docs', 'index.html');
+    if (fs.existsSync(sitePage)) {
+      const badge = /<span class="badge on">v(\d+\.\d+\.\d+)<\/span>/.exec(fs.readFileSync(sitePage, 'utf8'));
+      if (!badge) fail('官网页 docs/index.html 里没找到版本徽标');
+      else if (cmpVersion(badge[1], pkgVersion()) < 0) {
+        warn(`官网页徽标还是 v${badge[1]}，程序已是 v${pkgVersion()}（发版时会同步）`);
+      } else pass(`官网页徽标 v${badge[1]}`);
+    } else warn('docs/index.html 不存在（官网页源码，发布时会用到）');
 
     // 4.5 打包时会被排除的东西（存在是正常的，只是提醒）
     const dataDir = path.join(DIST, 'data');
