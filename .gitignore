@@ -15,3 +15,9 @@ runtime/
 # 本机凭据
 data/deploy.token
 .env
+
+# 证书与私钥：测试用的也不进仓库
+*.pem
+*.key
+*.p12
+*.pfx
