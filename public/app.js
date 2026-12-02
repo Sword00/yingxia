@@ -1187,16 +1187,13 @@ function batchOpenModal() {
         <input id="bo-group" value="平台账号" />
       </div>
       <div class="field">
-        <label>起始号</label>
-        <input id="bo-start" type="number" value="1" min="1" />
-      </div>
-      <div class="field">
-        <label>结束号</label>
-        <input id="bo-end" type="number" value="10" min="1" />
+        <label>开多少个环境</label>
+        <input id="bo-count" type="number" value="1" min="1" max="500" />
+        <div class="hint">编号自动接在账号前缀后面，例如前缀 sh、开 3 个 → sh1、sh2、sh3。</div>
       </div>
       <div class="field full">
-        <label>统一密码（至少 8 位，需含字母和数字）</label>
-        <input id="bo-pass" class="mono" placeholder="平台开户用的密码" />
+        <label>统一密码（至少 8 位）</label>
+        <input id="bo-pass" class="mono" value="test1234" placeholder="平台开户用的密码" />
       </div>
       <div class="field full">
         <label>邮箱（平台必填）</label>
@@ -1230,7 +1227,7 @@ function batchOpenModal() {
     </div>
     <div class="hint" style="margin-top:12px">
       会调用平台「批量开户」接口，开成功后每个账号自动建一个环境（带账号、密码、登录页），
-      单批最多 500 个。
+      单批最多 500 个。编号接着这个前缀已有的最大号往下排，不会和现有环境撞号。
     </div>`, `
       <button class="btn" data-action="close-modal">取消</button>
       <button class="btn primary" data-action="bo-go">开户并建环境</button>`);
@@ -1435,10 +1432,9 @@ document.addEventListener('click', async (ev) => {
     if (action === 'bo-go') {
       const body = {
         usernamePrefix: $('#bo-prefix').value.trim(),
+        count: Number($('#bo-count').value),
         group_name: $('#bo-group').value.trim() || '平台账号',
-        startId: Number($('#bo-start').value),
-        endId: Number($('#bo-end').value),
-        password: $('#bo-pass').value,
+        password: $('#bo-pass').value || 'test1234',
         email: $('#bo-email').value.trim(),
         proxy_mode: $('#bo-px').value,
         proxy_country: ($('#bo-cc') && $('#bo-cc').value.trim()) || 'us',
@@ -1446,6 +1442,7 @@ document.addEventListener('click', async (ev) => {
         auto_start: $('#bo-autostart').checked,
       };
       if (!body.usernamePrefix) return toast('请填写账号前缀', true);
+      if (!(body.count >= 1)) return toast('请填写要开几个环境', true);
       el.disabled = true;
       el.textContent = '开户中…';
       try {
