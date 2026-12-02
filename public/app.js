@@ -130,6 +130,20 @@ function logout() {
   showLogin('已退出登录');
 }
 
+/** 平台开户失败时，把平台给的原因归纳成一句人话（同一原因只提一次） */
+function failureReason(batch) {
+  const errs = (batch && batch.errors) || [];
+  if (!errs.length) return '';
+  const seen = [];
+  for (const e of errs) {
+    const r = String(e.reason || '').trim();
+    if (r && !seen.includes(r)) seen.push(r);
+  }
+  if (!seen.length) return '';
+  const head = seen.slice(0, 2).join('；');
+  return seen.length > 2 ? `${head} 等 ${seen.length} 种原因` : head;
+}
+
 let toastTimer = null;
 function toast(msg, isErr) {
   const el = $('#toast');
@@ -1452,7 +1466,10 @@ document.addEventListener('click', async (ev) => {
         const fail = r.batch && r.batch.failedCount ? `，平台侧失败 ${r.batch.failedCount} 个` : '';
         const run = r.started ? `，已启动 ${r.started} 个` : '';
         const px = r.proxies_extracted ? `，自动提取 ${r.proxies_extracted} 条代理` : '';
-        return toast(`已开户并创建 ${r.count} 个环境${run}${px}${fail}`);
+        const why = failureReason(r.batch);
+        const msg = `已开户并创建 ${r.count} 个环境${run}${px}${fail}`;
+        if (why) return toast(msg + '：' + why, r.count === 0);
+        return toast(msg, r.count === 0 && r.batch && r.batch.failedCount);
       } catch (e) {
         el.disabled = false;
         el.textContent = '开户并建环境';
