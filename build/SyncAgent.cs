@@ -355,8 +355,9 @@ class SyncAgent
         sb.Append("{\"t\":\"m\",\"a\":\"wheel\"");
         sb.Append(",\"x\":").Append(x);
         sb.Append(",\"y\":").Append(y);
-        // 一格滚轮 ≈ 100 像素，与 Chromium 的换算一致
-        sb.Append(",\"dy\":").Append(-sum * 100);
+        // mouseData 里一个标准刻度是 120，不是 1；一格折成 100 像素，与 Chromium 的手感一致
+        sb.Append(",\"dy\":").Append(-(int)Math.Round(sum / 120.0 * 100.0));
+        sb.Append(",\"n\":").Append(sum);
         sb.Append('}');
         Emit(sb.ToString());
         forwarded++;
