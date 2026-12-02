@@ -1,0 +1,12 @@
+{
+  "version": "0.10.0",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.10.0/yingxia-v0.10.0.zip",
+  "urls": [
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.10.0/yingxia-v0.10.0.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.10.0/yingxia-v0.10.0.zip"
+  ],
+  "size": 233702056,
+  "sha256": "31819dd204d67ce6b5f54d690eed1352ddbfe0c089f2ea3a6fcbf9b3532a9d57",
+  "date": "2026-12-02",
+  "notes": "同步操作重做成单链路：鼠标由原生钩子直送，副窗口不再拖影；文字跟随输入法逐字同步；滚轮按格换算，副窗口不再一滚到底"
+}
