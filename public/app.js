@@ -1635,21 +1635,24 @@ document.addEventListener('click', async (ev) => {
     if (action === 'batch-del') {
       const ids = [...state.selected];
       if (!ids.length) return;
-      if (!confirm(`确定删除选中的 ${ids.length} 个环境？环境目录会一起删掉，不可恢复。`)) return;
+      if (!confirm(`确定删除选中的 ${ids.length} 个环境？环境目录会一起删掉，绑定的代理（没被别的环境使用的）也会删掉，不可恢复。`)) return;
       let okCount = 0;
       let failCount = 0;
       let freed = 0;
+      let pxCount = 0;
       for (const eid of ids) {
         try {
           const r = await api('/api/envs/' + eid, { method: 'DELETE' });
           if (r && r.freed_bytes) freed += r.freed_bytes;
+          if (r && r.proxy_removed) pxCount++;
           state.selected.delete(eid);
           okCount++;
         } catch { failCount++; }
       }
       await loadAll(); render();
       const freedText = freed > 0 ? `，释放 ${(freed / 1048576).toFixed(0)} MB` : '';
-      return toast(`已删除 ${okCount} 个${freedText}${failCount ? `，${failCount} 个在运行中无法删除` : ''}`, failCount > 0);
+      const pxText = pxCount > 0 ? `，删除 ${pxCount} 条代理` : '';
+      return toast(`已删除 ${okCount} 个${freedText}${pxText}${failCount ? `，${failCount} 个在运行中无法删除` : ''}`, failCount > 0);
     }
     if (action === 'edit') {
       const env = state.envs.find((x) => x.id === id);
@@ -1705,12 +1708,13 @@ document.addEventListener('click', async (ev) => {
       return toast('已复制（新环境使用全新指纹）');
     }
     if (action === 'del') {
-      if (!confirm('删除后环境目录会一起删掉，不可恢复。确定删除？')) return;
+      if (!confirm('删除后环境目录会一起删掉，绑定在这条环境上的代理（如果没被别的环境使用）也会删掉，不可恢复。确定删除？')) return;
       const r = await api('/api/envs/' + id, { method: 'DELETE' });
       await loadAll(); render();
       const freed = r && r.freed_bytes ? `，释放 ${(r.freed_bytes / 1048576).toFixed(0)} MB` : '';
+      const px = r && r.proxy_removed ? `，代理「${r.proxy_removed}」已删除` : '';
       if (r && r.warning) return toast(r.warning, true);
-      return toast('已删除' + freed);
+      return toast('已删除' + freed + px);
     }
     if (action === 'fp') {
       const d = await api(`/api/envs/${id}/fingerprint`);
