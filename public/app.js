@@ -251,7 +251,7 @@ async function checkUpdate(force) {
     badge.style.display = has ? '' : 'none';
     if (has) badge.textContent = '新版本 v' + state.updateInfo.latest;
   }
-  if (state.tab === 'settings') render();
+  if (state.tab === 'settings' || state.tab === 'update') render();
   return state.updateInfo;
 }
 
@@ -479,6 +479,52 @@ function renderProxies() {
 }
 
 /* ============ 渲染：设置 ============ */
+function renderUpdate() {
+  const info = state.updateInfo;
+  const latest = info && info.ok
+    ? (info.hasUpdate ? '<span style="color:#ffd08a">v' + esc(info.latest) + '（有新版本）</span>' : 'v' + esc(info.latest) + '（已是最新）')
+    : (info && info.error ? '<span style="color:#ff9b95">检查失败</span>' : '—');
+  return `
+    <div class="section-title" style="margin-top:0">软件更新</div>
+    <div class="card" style="padding:16px">
+      <div class="row" style="justify-content:space-between;padding:4px 0">
+        <span class="muted">当前版本</span><span class="mono">v${esc(state.status.version)}</span>
+      </div>
+      <div class="row" style="justify-content:space-between;padding:4px 0">
+        <span class="muted">最新版本</span><span class="mono">${latest}</span>
+      </div>
+      <div class="row" style="flex-wrap:wrap;margin-top:12px">
+        <button class="btn" data-action="update-check">检查更新</button>
+        ${info && info.hasUpdate
+          ? '<button class="btn primary" data-action="update-now">立即更新到 v' + esc(info.latest) + '</button>'
+          : ''}
+      </div>
+      ${info && info.notes ? '<div class="hint" style="margin-top:8px">更新说明：' + esc(info.notes) + '</div>' : ''}
+      ${info && info.error ? '<div class="hint" style="margin-top:8px;color:#ff9b95">连不上版本服务器：' + esc(info.error) + '</div>' : ''}
+      <div class="hint" style="margin-top:10px">
+        更新只覆盖程序文件，<b>data/ 里的环境、代理、账号原样保留</b>；更新前会自动备份，出问题可以回滚。
+      </div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
+      <div class="hint" style="margin-bottom:8px">
+        连不上版本服务器时也可以手动更新：选「影匣-vX.Y.Z-绿色版.zip」，只覆盖程序文件。
+      </div>
+      <input type="file" id="up-file" accept=".zip" style="display:none" />
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn" data-action="update-pick">选择更新包…</button>
+        <button class="btn" data-action="update-apply">从文件更新</button>
+        <button class="btn ghost" data-action="update-rollback">回滚上一版</button>
+      </div>
+      <div class="muted" id="up-name" style="font-size:12px;margin-top:8px">未选择文件</div>
+    </div>
+    <div class="section-title">版本服务器</div>
+    <div class="card" style="padding:16px">
+      <div class="field">
+        <label>清单地址（latest.json）</label>
+        <input class="mono" data-setting="update.manifest" value="${esc(state.settings['update.manifest'] || 'https://yx.zyxinxi.com/fp/latest.json')}" />
+      </div>
+    </div>`;
+}
+
 function renderSettings() {
   const browsers = (state.status.browsers || []).map((b) =>
     `<div class="row" style="padding:6px 0">
@@ -529,44 +575,6 @@ const browser = await puppeteer.connect({ browserWSEndpoint: wsUrl });`;
           <div class="row" style="justify-content:space-between;padding:4px 0">
             <span class="muted">运行中</span><span class="mono">${state.status.running.length} 个</span>
           </div>
-        </div>
-
-        <div class="section-title">软件更新</div>
-        <div class="card" style="padding:16px">
-          <div class="row" style="justify-content:space-between;padding:4px 0">
-            <span class="muted">当前版本</span><span class="mono">v${esc(state.status.version)}</span>
-          </div>
-          <div class="row" style="justify-content:space-between;padding:4px 0">
-            <span class="muted">最新版本</span>
-            <span class="mono">${state.updateInfo && state.updateInfo.ok
-              ? (state.updateInfo.hasUpdate ? '<span style="color:#ffd08a">v' + esc(state.updateInfo.latest) + '</span>' : 'v' + esc(state.updateInfo.latest) + '（已是最新）')
-              : (state.updateInfo && state.updateInfo.error ? '<span style="color:#ff9b95">检查失败</span>' : '—')}</span>
-          </div>
-          <div class="field" style="margin-top:10px">
-            <label>版本服务器（latest.json）</label>
-            <input class="mono" data-setting="update.manifest" value="${esc(state.settings['update.manifest'] || 'https://yx.zyxinxi.com/fp/latest.json')}" />
-          </div>
-          <div class="row" style="flex-wrap:wrap;margin-top:8px">
-            <button class="btn" data-action="update-check">检查更新</button>
-            ${state.updateInfo && state.updateInfo.hasUpdate
-              ? '<button class="btn primary" data-action="update-now">立即更新到 v' + esc(state.updateInfo.latest) + '</button>'
-              : ''}
-          </div>
-          ${state.updateInfo && state.updateInfo.notes
-            ? '<div class="hint" style="margin-top:8px">更新说明：' + esc(state.updateInfo.notes) + '</div>' : ''}
-          ${state.updateInfo && state.updateInfo.error
-            ? '<div class="hint" style="margin-top:8px;color:#ff9b95">连不上版本服务器：' + esc(state.updateInfo.error) + '</div>' : ''}
-          <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
-          <div class="hint" style="margin-bottom:8px">
-            没有版本服务器时也可以手动更新：选「影匣-vX.Y.Z-绿色版.zip」，只覆盖程序文件，<b>data/ 原样保留</b>。
-          </div>
-          <input type="file" id="up-file" accept=".zip" style="display:none" />
-          <div class="row" style="flex-wrap:wrap">
-            <button class="btn" data-action="update-pick">选择更新包…</button>
-            <button class="btn" data-action="update-apply">从文件更新</button>
-            <button class="btn ghost" data-action="update-rollback">回滚上一版</button>
-          </div>
-          <div class="muted" id="up-name" style="font-size:12px;margin-top:8px">未选择文件</div>
         </div>
 
         <div class="section-title">行为</div>
@@ -931,6 +939,7 @@ function render() {
   else if (state.tab === 'exts') box.innerHTML = renderExts();
   else if (state.tab === 'users') box.innerHTML = renderUsers();
   else if (state.tab === 'settings') box.innerHTML = renderSettings();
+  else if (state.tab === 'update') box.innerHTML = renderUpdate();
   else box.innerHTML = renderAudit();
 }
 
