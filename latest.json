@@ -1,19 +1,19 @@
 {
-  "version": "0.12.2",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2.zip",
+  "version": "0.12.3",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3.zip"
   ],
-  "size": 233709466,
-  "sha256": "7eebe36b09d4078647997e7e1448f4a3a5e0b079ffd9e7a46b76aa74fbbfe83b",
+  "size": 233710805,
+  "sha256": "fca4a519149c619b81df747c7425f0a6919c2f6a48c3ff5a6a21dd52f6e704ae",
   "date": "2026-12-03",
-  "notes": "UA 版本对齐当前主流 Chrome（157），修部分问卷站把环境判成 RD User Emulator 的问题",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2-patch.zip",
+  "notes": "删环境时一并清理配置目录；启动时自动扫掉无主目录，不再越积越大",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3-patch.zip"
   ],
-  "patch_size": 450253,
-  "patch_sha256": "aa34b3693840797efa43263ac10dedfee5c49feca81a21a65b606d1a215562af"
+  "patch_size": 451587,
+  "patch_sha256": "773d7bf260d1e2eccca799a93d601e059387b9324ad3522d1cbe35d9f93441bc"
 }
