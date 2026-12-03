@@ -1,19 +1,19 @@
 {
-  "version": "0.12.3",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3.zip",
+  "version": "0.12.4",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4.zip"
   ],
-  "size": 233710805,
-  "sha256": "fca4a519149c619b81df747c7425f0a6919c2f6a48c3ff5a6a21dd52f6e704ae",
+  "size": 233711447,
+  "sha256": "b2f9bd9ad9e51d6d02ee6155c8ffeb496b88fb73ab133fdfaf368da5e9d85a78",
   "date": "2026-12-03",
-  "notes": "删环境时一并清理配置目录；启动时自动扫掉无主目录，不再越积越大",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3-patch.zip",
+  "notes": "代理页标出 IP 是否固定：每次换 IP 的代理会让答题因「返回IP不匹配」作废",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.3/yingxia-v0.12.3-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4-patch.zip"
   ],
-  "patch_size": 451587,
-  "patch_sha256": "773d7bf260d1e2eccca799a93d601e059387b9324ad3522d1cbe35d9f93441bc"
+  "patch_size": 452230,
+  "patch_sha256": "a82ebfc81ee2863341762239823e326e689a88b4db4d1dedf0a847299a8714d8"
 }
