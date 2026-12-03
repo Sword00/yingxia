@@ -1,19 +1,19 @@
 {
-  "version": "0.12.0",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip",
+  "version": "0.12.1",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip"
   ],
-  "size": 233708668,
-  "sha256": "f58af537da1813c7c2a250e0b633ff4f535dcce813197b56d17dc3e433f84128",
+  "size": 233708605,
+  "sha256": "7b02782fd57f2715ced5fee8100b232a695aff54f2c3d7d4247309944b492362",
   "date": "2026-12-03",
-  "notes": "WebRTC 候选和 getStats 统一改写成代理出口 IP，不再泄漏真实公网/内网地址",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0-patch.zip",
+  "notes": "WebRTC 策略改回 default，配合地址改写补丁：不再泄漏真实 IP，也不再被问卷站判成远程桌面环境",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1-patch.zip"
   ],
-  "patch_size": 449457,
-  "patch_sha256": "bdf59465453f8c5ad0958de9b52eb9b0499800a97f9bd5c6e0b649e179ddae9b"
+  "patch_size": 449395,
+  "patch_sha256": "ee7de097457f2bf44a8395f1e63d3d7a4a82c52a8331113951b53b16d9cea5d9"
 }
