@@ -452,6 +452,17 @@ function renderProxies() {
           <label>国家（可选，两位字母）</label>
           <input id="px-cc" class="mono" placeholder="us / de / jp" maxlength="2" />
         </div>
+        <div class="field">
+          <label>城市（可选）</label>
+          <input id="px-city" class="mono" placeholder="losangeles" />
+        </div>
+        <div class="field">
+          <label>粘住时长</label>
+          <select id="px-sticky">
+            <option value="">每条独立会话（长期固定）</option>
+            <option value="10">10 分钟内自动粘住</option>
+          </select>
+        </div>
         <div class="field full">
           <div class="row">
             <button class="btn primary" data-action="proxy-extract" ${noKey ? 'disabled' : ''}>提取并添加</button>
@@ -467,7 +478,8 @@ function renderProxies() {
       ${state.extractError ? '<div class="hint" style="margin-top:6px;color:#ff9b95">上次提取失败：' + esc(state.extractError) + '</div>' : ''}
       <div class="hint" style="margin-top:6px">
         走云枢的提取接口 <span class="mono">/api/extract</span>，本机要能访问 ip.zyxinxi.com。
-        提取出来的地址形如 <span class="mono">ip.zyxinxi.com:18080:KEY-country-us-session-xxxx:x</span>。
+        支持 HTTP 和 SOCKS5（同一端口，网关自动识别），提取出来的每条都带独立会话，出口 IP 固定。
+        城市留空则由服务商在该国内分配。
       </div>
     </div>
     <div class="row" id="px-bar" style="margin-bottom:10px;flex-wrap:wrap">${bar}</div>
@@ -1692,10 +1704,12 @@ document.addEventListener('click', async (ev) => {
       const key = keyEl ? keyEl.value.trim() : '';
       const num = Number($('#px-num').value) || 10;
       const country = $('#px-cc').value.trim().toLowerCase();
+      const city = $('#px-city').value.trim();
+      const sticky = Number($('#px-sticky').value) || 0;
       el.disabled = true;
       el.textContent = '提取中…';
       try {
-        const r = await api('/api/proxies/extract', { method: 'POST', body: { key, num, country } });
+        const r = await api('/api/proxies/extract', { method: 'POST', body: { key, num, country, city, sticky } });
         state.extractError = '';
         await loadAll(); render();
         toast(r.message || ('已添加 ' + r.count + ' 条代理'));
