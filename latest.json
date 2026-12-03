@@ -1,12 +1,12 @@
 {
-  "version": "0.11.1",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.1/yingxia-v0.11.1.zip",
+  "version": "0.11.2",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.2/yingxia-v0.11.2.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.1/yingxia-v0.11.1.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.1/yingxia-v0.11.1.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.2/yingxia-v0.11.2.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.2/yingxia-v0.11.2.zip"
   ],
-  "size": 233703058,
-  "sha256": "b934eabdde1d68ea2f931fc0b2709894d913dda42cbe9c3c58b9243e259c1760",
+  "size": 233703061,
+  "sha256": "17c4fdbe9da6f1c7155f9a37144395036c63fb30310a481c488b313e31fb672a",
   "date": "2026-12-03",
-  "notes": "修开户时提取代理拿不到 Key：填了云枢 Key 仍然报「请先填写 Key」"
+  "notes": "修开户时提取代理仍提示请先填写 Key：批量提取这层把 Key 丢了"
 }
