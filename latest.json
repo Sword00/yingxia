@@ -1,19 +1,19 @@
 {
-  "version": "0.12.10",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.10/yingxia-v0.12.10.zip",
+  "version": "0.12.11",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.10/yingxia-v0.12.10.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.10/yingxia-v0.12.10.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11.zip"
   ],
-  "size": 233714290,
-  "sha256": "a61e96afcb410c33259899979f2df9607ffd16dc8cf77be6350e5936d12c3a05",
+  "size": 233714285,
+  "sha256": "9c447c518a6d88bb71701a9dae5f3f6992585b885b3c3816c913883606789581",
   "date": "2026-12-03",
-  "notes": "删环境时一并删掉它的专属代理（多个环境共用一条时保留）",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.10/yingxia-v0.12.10-patch.zip",
+  "notes": "平台开户不再默认开启 UA 伪装，UA 跟随内核原生（版本号仍自动对齐主流 Chrome）",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.10/yingxia-v0.12.10-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.10/yingxia-v0.12.10-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11-patch.zip"
   ],
-  "patch_size": 455071,
-  "patch_sha256": "c4ddd22122ceb9ba8b6a253b734090c687cceea4fc749785f2a269691416c061"
+  "patch_size": 455066,
+  "patch_sha256": "fcf62c58611515b0ef3241f6ee482bb2f3c45a3e67c7a47e4cb3f62c91ce811d"
 }
