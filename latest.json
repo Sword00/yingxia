@@ -1,12 +1,12 @@
 {
-  "version": "0.11.3",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.3/yingxia-v0.11.3.zip",
+  "version": "0.11.4",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.4/yingxia-v0.11.4.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.3/yingxia-v0.11.3.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.3/yingxia-v0.11.3.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.4/yingxia-v0.11.4.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.4/yingxia-v0.11.4.zip"
   ],
-  "size": 233703211,
-  "sha256": "a475b600725083377d4eb2461a374b1fff07e9e1545cdc72cc36e6d1a8d9b96b",
+  "size": 233702986,
+  "sha256": "b536841a41ebe75a42b87524f1bc6e09ffa9d5faba21c368009902b4c32d6083",
   "date": "2026-12-03",
-  "notes": "更新入口独立成左侧「更新」菜单，普通成员账号也能检查并更新"
+  "notes": "更新按钮放回右上角常驻，去掉独立页面；有新版时按钮变成「更新到 vX.Y.Z」并高亮"
 }
