@@ -1,12 +1,12 @@
 {
-  "version": "0.11.4",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.4/yingxia-v0.11.4.zip",
+  "version": "0.11.5",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.5/yingxia-v0.11.5.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.4/yingxia-v0.11.4.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.4/yingxia-v0.11.4.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.5/yingxia-v0.11.5.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.5/yingxia-v0.11.5.zip"
   ],
-  "size": 233702986,
-  "sha256": "b536841a41ebe75a42b87524f1bc6e09ffa9d5faba21c368009902b4c32d6083",
+  "size": 233703653,
+  "sha256": "ef7d8bf06696f99fd44ac07d564fc4e352680a4a3e8de0d37506d33f189e3a23",
   "date": "2026-12-03",
-  "notes": "更新按钮放回右上角常驻，去掉独立页面；有新版时按钮变成「更新到 vX.Y.Z」并高亮"
+  "notes": "更新时显示下载百分比和已下载大小，下载完显示「安装中」"
 }
