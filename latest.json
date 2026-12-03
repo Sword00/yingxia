@@ -1,19 +1,19 @@
 {
-  "version": "0.12.8",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.8/yingxia-v0.12.8.zip",
+  "version": "0.12.9",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.9/yingxia-v0.12.9.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.8/yingxia-v0.12.8.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.8/yingxia-v0.12.8.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.9/yingxia-v0.12.9.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.9/yingxia-v0.12.9.zip"
   ],
-  "size": 233712965,
-  "sha256": "683fd3f9d7884ed6f21b35de1442a1d849707d773bde6a229472ac75b920b6ef",
+  "size": 233713850,
+  "sha256": "f5e82ea4b8c75ceb875a1280438d22ac0b95ddcd1e77d0ae6998258acb89c035",
   "date": "2026-12-03",
-  "notes": "从平台开户时提取的代理固定走 udealproxy 线路（zone-upro），开户弹窗可选择线路",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.8/yingxia-v0.12.8-patch.zip",
+  "notes": "修 VPN 检测：WebRTC 改用实时出口 IP、时区跟着出口城市自动校正，不再出现同一浏览器两个出口",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.9/yingxia-v0.12.9-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.8/yingxia-v0.12.8-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.8/yingxia-v0.12.8-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.9/yingxia-v0.12.9-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.9/yingxia-v0.12.9-patch.zip"
   ],
-  "patch_size": 453744,
-  "patch_sha256": "ce8cf5310745bc94eca81888f94984562887ff1e53921fbefe8d403a985c22b3"
+  "patch_size": 454630,
+  "patch_sha256": "9944de3021be3ab0ed6187e34d7aa0d88ec37854dfd5c16dcb14ade915d47213"
 }
