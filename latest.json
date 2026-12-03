@@ -1,19 +1,19 @@
 {
-  "version": "0.12.5",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5.zip",
+  "version": "0.12.6",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6.zip"
   ],
-  "size": 233712027,
-  "sha256": "d922d329f7796d524e60c2192cd4e0311443c6ce1cca051fe25cf3c8d956d3fd",
+  "size": 233712565,
+  "sha256": "561b780249b5b8e37dbc4d71001c0d1aaf764c816f86396946d70b87d189ac79",
   "date": "2026-12-03",
-  "notes": "接云枢新文档：代理提取支持线路选择，默认走 udealproxy（zone-upro）",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5-patch.zip",
+  "notes": "从平台开户时随机轮换系统画像（Win10/11），默认开启 UA 伪装，版本对齐主流 Chrome",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6-patch.zip"
   ],
-  "patch_size": 452807,
-  "patch_sha256": "0bea8401da780995991fe5c5792bdaf5427935eba20b6f30f00a42dc33d16a37"
+  "patch_size": 453348,
+  "patch_sha256": "a45fc7a29f21703fac47b2225f07ff8b64afe7fde8016c0b9f383022c3b94685"
 }
