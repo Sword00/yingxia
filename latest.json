@@ -1,12 +1,12 @@
 {
-  "version": "0.11.6",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.6/yingxia-v0.11.6.zip",
+  "version": "0.11.7",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.7/yingxia-v0.11.7.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.6/yingxia-v0.11.6.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.6/yingxia-v0.11.6.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.7/yingxia-v0.11.7.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.7/yingxia-v0.11.7.zip"
   ],
-  "size": 233704214,
-  "sha256": "4a989ba5a9351266594d3bd057ccb9cd0026b516d2ee1ddab5b7b155bfc1c3e6",
+  "size": 233705144,
+  "sha256": "a260f8d5e9939f6fd89783ff062d43ea728279f78dfc83bb7fc3aa39f4fedceb",
   "date": "2026-12-03",
-  "notes": "开户编号改成先查平台已有最大号，本机环境删过也不会再撞号失败"
+  "notes": "更新下载前先给各通道测速，自动走最快的那条；下载时显示测速/下载/安装进度"
 }
