@@ -117,7 +117,8 @@ function build() {
   sh(node, [path.join(ROOT, 'tools', 'build.js'), 'sync'], { cwd: ROOT });
   sh(node, [path.join(ROOT, 'tools', 'build.js'), 'check'], { cwd: ROOT });
   sh(node, [path.join(ROOT, 'tools', 'build.js'), 'zip'], { cwd: ROOT });
-  okMsg('打包完成' + took());
+  sh(node, [path.join(ROOT, 'tools', 'build.js'), 'patch'], { cwd: ROOT });
+  okMsg('打包完成（全量 + 增量）' + took());
 }
 
 /* ---------------- 2. 本地校验 ---------------- */
@@ -193,7 +194,7 @@ function publishGithub(version, zip, notes, sha256) {
 
 /* ---------------- 5. 清单与页面 ---------------- */
 
-function writeManifest(version, size, sha256, notes) {
+function writeManifest(version, size, sha256, notes, patch) {
   // 安装包只放 GitHub Release（两个加速镜像 + 官方源）；
   // 镜像站上行只有 300 KB/s，不再托管安装包，只放清单/页面/cdn.js 这些小文件。
   const manifest = {
@@ -208,6 +209,16 @@ function writeManifest(version, size, sha256, notes) {
     date: new Date().toISOString().slice(0, 10),
     notes: notes || `v${version}`,
   };
+  // 增量包：只有程序文件（约 0.4MB），内核没变时客户端优先下它
+  if (patch && patch.size) {
+    manifest.patch_url = `https://gh-proxy.com/https://github.com/${REPO}/releases/download/v${version}/yingxia-v${version}-patch.zip`;
+    manifest.patch_urls = [
+      `https://ghfast.top/https://github.com/${REPO}/releases/download/v${version}/yingxia-v${version}-patch.zip`,
+      `https://github.com/${REPO}/releases/download/v${version}/yingxia-v${version}-patch.zip`,
+    ];
+    manifest.patch_size = patch.size;
+    manifest.patch_sha256 = patch.sha256;
+  }
   const local = path.join(os.tmpdir(), `latest-${version}.json`);
   fs.writeFileSync(local, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
   return local;
@@ -396,6 +407,17 @@ const SITE_PAGE = val('site', path.join(ROOT, 'docs', 'index.html'));
   const sha256 = hashZip(zip);
   step(`包：${path.basename(zip)}  ${mb(size)}  sha256=${sha256.slice(0, 16)}…${took()}`);
 
+  // 增量包（只有程序文件，约 0.4MB）：客户端优先下它
+  const patchZip = path.join(ROOT, 'dist', `${product}-v${version}-增量包.zip`);
+  let patch = null;
+  if (fs.existsSync(patchZip)) {
+    const pSize = fs.statSync(patchZip).size;
+    patch = { path: patchZip, size: pSize, sha256: hashZip(patchZip) };
+    console.log(`  增量包 ${path.basename(patchZip)}  ${mb(pSize)}  sha256=${patch.sha256.slice(0, 16)}…`);
+  } else {
+    warn('没有增量包（先跑 build.js patch）；客户端这次会下全量包');
+  }
+
   if (DRY) {
     console.log('\n[dry-run] 会执行：');
     console.log('  1) gh release create/upload v' + version + '（安装包，约 45s；已存在则比对 sha256，不一致换掉重传）');
@@ -420,11 +442,28 @@ const SITE_PAGE = val('site', path.join(ROOT, 'docs', 'index.html'));
   }
 
   // 安装包只发 GitHub
-  if (!ONLY || ONLY === 'github') publishGithub(version, zip, NOTES, sha256);
+  if (!ONLY || ONLY === 'github') {
+    publishGithub(version, zip, NOTES, sha256);
+    if (patch) {
+      // 增量包在 Release 里的名字固定带 -patch，清单里的 patch_url 指向它
+      const stage = path.join(os.tmpdir(), `gh-patch-${version}`);
+      fs.mkdirSync(stage, { recursive: true });
+      const dst = path.join(stage, `yingxia-v${version}-patch.zip`);
+      fs.copyFileSync(patch.path, dst);
+      try {
+        gh(['release', 'upload', `v${version}`, dst, '--repo', REPO, '--clobber']);
+        okMsg(`已上传增量包（${mb(patch.size)}）`);
+      } catch (e) {
+        warn('增量包上传失败（客户端会自动退回全量包）：' + e.message.slice(0, 100));
+        patch = null;
+      }
+      try { fs.rmSync(stage, { recursive: true, force: true }); } catch {}
+    }
+  }
 
   // 镜像站只放清单和页面（两个都是 async：必须 await，否则失败会被上面的 catch 漏掉）
   if (!ONLY || ONLY === 'mirror') {
-    await pushManifest(writeManifest(version, size, sha256, NOTES), version);
+    await pushManifest(writeManifest(version, size, sha256, NOTES, patch), version);
     await patchSite(version, size, sha256, NOTES);
   }
   await verifyLive(version, sha256);

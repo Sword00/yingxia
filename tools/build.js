@@ -538,6 +538,50 @@ async function cmdZip() {
   }
 }
 
+/**
+ * 增量包：只装程序文件（lib/ public/ 几个 exe/dll），不含 kernel/ 和 runtime/。
+ * 内核和运行时几乎不变，每次发版真正改的就是这一两 MB，
+ * 客户端下这个就够，不用为了改几行代码重下 220MB。
+ */
+const PROGRAM_FILES = [
+  'server.js', 'package.json', 'README.md', 'THIRD_PARTY_NOTICES.md', '使用说明.txt',
+  'FingerprintBrowser.exe', 'SyncAgent.exe',
+  'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll', 'WebView2Loader.dll',
+];
+const PROGRAM_DIRS = ['lib/', 'public/'];
+
+function isProgramFile(name) {
+  if (PROGRAM_FILES.includes(name)) return true;
+  return PROGRAM_DIRS.some((d) => name.startsWith(d));
+}
+
+async function cmdPatch() {
+  const version = pkgVersion();
+  const out = path.join(DIST_PARENT, `${PRODUCT}-v${version}-增量包.zip`);
+  console.log(c.head(`打增量包 v${version}`));
+  if (!fs.existsSync(DIST)) throw new Error('dist/FingerprintBrowser 不存在（先跑 sync）');
+
+  const all = walk(DIST);
+  const files = all
+    .filter((f) => !ZIP_EXCLUDE.some((re) => re.test(f.name)))
+    .filter((f) => isProgramFile(f.name))
+    .map((f) => ({ name: path.basename(DIST) + '/' + f.name, abs: f.abs }));
+
+  const totalBytes = files.reduce((s, f) => s + fs.statSync(f.abs).size, 0);
+  console.log(c.dim(`  收 ${files.length} 个程序文件（${mb(totalBytes)}），不含内核与运行时`));
+  console.log(c.dim(`  → ${path.relative(ROOT, out)}`));
+  if (DRY) { console.log(c.dim('  [dry] 不写文件')); return; }
+
+  if (fs.existsSync(out)) { try { fs.unlinkSync(out); } catch {} }
+  const level = Math.max(0, Math.min(9, Number(optVal('level', 9))));
+  const t0 = Date.now();
+  const result = await createZip(out, files, { level });
+  const secs = ((Date.now() - t0) / 1000).toFixed(1);
+  const size = fs.statSync(out).size;
+  console.log(c.ok(`${result.files} 个文件 → ${mb(size)}，用时 ${secs}s`));
+  console.log(c.dim(`  完整包约 222MB，增量包只有它的 ${(size / 233000000 * 100).toFixed(1)}%`));
+}
+
 /* ---------------- 入口 ---------------- */
 async function main() {
   switch (cmd) {
@@ -546,11 +590,12 @@ async function main() {
     case 'exe': return cmdExe();
     case 'check': return cmdCheck();
     case 'zip': return cmdZip();
+    case 'patch': return cmdPatch();
     case 'all': {
       cmdSync();
       cmdExe();
       cmdCheck();
-      if (!flag('no-zip')) await cmdZip();
+      if (!flag('no-zip')) { await cmdZip(); await cmdPatch(); }
       return;
     }
     default:
@@ -560,8 +605,9 @@ async function main() {
   node tools/build.js sync              同步源码到 dist/FingerprintBrowser
   node tools/build.js exe               编译 FingerprintBrowser.exe + SyncAgent.exe
   node tools/build.js check             语法 / 一致性 / 包内容体检
-  node tools/build.js zip               打包 dist/影匣-v<版本>-绿色版.zip
-  node tools/build.js all               sync → exe → check → zip
+  node tools/build.js zip               打包 dist/影匣-v<版本>-绿色版.zip（全量，约 222MB）
+  node tools/build.js patch             打包 dist/影匣-v<版本>-增量包.zip（只有程序文件，约 1MB）
+  node tools/build.js all               sync → exe → check → zip → patch
 
 选项：--dry-run  --no-zip  --force  --level N`);
   }

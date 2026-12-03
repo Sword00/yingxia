@@ -1810,7 +1810,8 @@ document.addEventListener('click', async (ev) => {
       if (!r.hasUpdate) return toast('已经是最新版本 v' + r.current);
       // 有新版本：直接问要不要更新
       const note = r.notes ? '\n\n' + r.notes : '';
-      if (!confirm('发现新版本 v' + r.latest + '（当前 v' + r.current + '）。' + note +
+      const via = r.patch_size ? `\n\n本次只需下载约 ${(r.patch_size / 1048576).toFixed(1)}MB（增量包）` : '';
+      if (!confirm('发现新版本 v' + r.latest + '（当前 v' + r.current + '）。' + note + via +
         '\n\n会关掉正在运行的环境，data/ 保留。现在更新？')) return;
       el.disabled = true;
       el.textContent = '准备下载…';
