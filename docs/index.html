@@ -129,7 +129,7 @@
     各自绑一条代理、各自对齐时区语言。绿色版免安装，内核随包带，不依赖任何运行库。
   </p>
   <div class="badges">
-    <span class="badge on">v0.12.0</span>
+    <span class="badge on">v0.12.1</span>
     <span class="badge">Windows 10 / 11 · 64 位</span>
     <span class="badge">免安装绿色版</span>
     <span class="badge">内核 148.0.7778.215</span>
@@ -137,20 +137,20 @@
   </div>
 
   <div id="download" class="dl">
-    <a class="card primary" href="https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip">
+    <a class="card primary" href="https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip">
       <div class="t">加速下载 <span class="tag">推荐</span></div>
       <div class="s">gh-proxy 镜像，国内一般能跑满带宽 · 222.9 MB</div>
     </a>
-    <a class="card" href="https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip">
+    <a class="card" href="https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip">
       <div class="t">加速下载（备用）</div>
       <div class="s">ghfast 镜像，前一个不通时用这个 · 222.9 MB</div>
     </a>
-    <a class="card" href="https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip">
+    <a class="card" href="https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip">
       <div class="t">GitHub 官方源</div>
       <div class="s">官方 Release，需要能访问 GitHub · 222.9 MB</div>
     </a>
   </div>
-  <div class="sha">SHA-256　f58af537da1813c7c2a250e0b633ff4f535dcce813197b56d17dc3e433f84128</div>
+  <div class="sha">SHA-256　7b02782fd57f2715ced5fee8100b232a695aff54f2c3d7d4247309944b492362</div>
   <div class="note">下载后解压到任意目录（别放 C:\Program Files），双击 FingerprintBrowser.exe 即可。首次启动用平台账号登录，账号会自动建好。</div>
 </div>
 
@@ -221,6 +221,7 @@
     <table class="log">
       <thead><tr><th>版本</th><th>日期</th><th>说明</th></tr></thead>
       <tbody>
+        <tr><td class="v">v0.12.1</td><td>2026-12-03</td><td>WebRTC 策略改回 default，配合地址改写补丁：不再泄漏真实 IP，也不再被问卷站判成远程桌面环境</td></tr>
         <tr><td class="v">v0.12.0</td><td>2026-12-03</td><td>WebRTC 候选和 getStats 统一改写成代理出口 IP，不再泄漏真实公网/内网地址</td></tr>
         <tr><td class="v">v0.11.9</td><td>2026-12-03</td><td>WebRTC 改回默认策略，SDP 和真浏览器一致；注入的 getter 伪装成 [native code]，消除 JS 篡改痕迹</td></tr>
         <tr><td class="v">v0.11.8</td><td>2026-12-03</td><td>更新改成增量包：只下载程序文件（约 0.4MB），不再每次重下 220MB 全量包</td></tr>
