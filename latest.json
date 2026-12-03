@@ -1,19 +1,19 @@
 {
-  "version": "0.12.11",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11.zip",
+  "version": "0.12.12",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12.zip"
   ],
-  "size": 233714285,
-  "sha256": "9c447c518a6d88bb71701a9dae5f3f6992585b885b3c3816c913883606789581",
+  "size": 233714461,
+  "sha256": "fe229166d51b56a56f4e33e4c6173a5ce37479bfc969501f64778db6d549c9ee",
   "date": "2026-12-03",
-  "notes": "平台开户不再默认开启 UA 伪装，UA 跟随内核原生（版本号仍自动对齐主流 Chrome）",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11-patch.zip",
+  "notes": "修正代理 IP 固定判定：sessTime 必须配合 session 才算固定，避免误标导致答题中途换 IP",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.11/yingxia-v0.12.11-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12-patch.zip"
   ],
-  "patch_size": 455066,
-  "patch_sha256": "fcf62c58611515b0ef3241f6ee482bb2f3c45a3e67c7a47e4cb3f62c91ce811d"
+  "patch_size": 455241,
+  "patch_sha256": "419f6859c8a2c7289eafaa7499f14c757b50255bafb5b8b0c7abb310d524cba2"
 }
