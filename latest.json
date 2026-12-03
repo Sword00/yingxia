@@ -1,19 +1,19 @@
 {
-  "version": "0.12.6",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6.zip",
+  "version": "0.12.7",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.7/yingxia-v0.12.7.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.7/yingxia-v0.12.7.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.7/yingxia-v0.12.7.zip"
   ],
-  "size": 233712565,
-  "sha256": "561b780249b5b8e37dbc4d71001c0d1aaf764c816f86396946d70b87d189ac79",
+  "size": 233712629,
+  "sha256": "0220182450fe570e504a9cc17d37fdc1dbc984e3df29a65186fdab1d3ba8c1f4",
   "date": "2026-12-03",
-  "notes": "从平台开户时随机轮换系统画像（Win10/11），默认开启 UA 伪装，版本对齐主流 Chrome",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6-patch.zip",
+  "notes": "弹窗只在点关闭/取消按钮时关闭，点弹窗外面不再关闭，避免填一半的表单被误触丢掉",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.7/yingxia-v0.12.7-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.6/yingxia-v0.12.6-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.7/yingxia-v0.12.7-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.7/yingxia-v0.12.7-patch.zip"
   ],
-  "patch_size": 453348,
-  "patch_sha256": "a45fc7a29f21703fac47b2225f07ff8b64afe7fde8016c0b9f383022c3b94685"
+  "patch_size": 453415,
+  "patch_sha256": "c58fc4b29c04aee87e58d9f375dc51694de05096487ef38f1c9a1649acc82b44"
 }
