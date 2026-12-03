@@ -153,6 +153,12 @@ server.listen(PORT, HOST, () => {
   setTimeout(() => {
     const n = launcher.sweepOrphans();
     if (n) console.log('  已清理 ' + n + ' 个上次遗留的浏览器进程');
+    // 老版本删环境只删记录不删目录，攒下来能占上 GB，顺手扫掉
+    const swept = launcher.sweepOrphanDirs();
+    if (swept.count) {
+      console.log('  已清理 ' + swept.count + ' 个无主环境目录，释放 ' +
+        (swept.bytes / 1048576).toFixed(0) + ' MB');
+    }
   }, 800);
 });
 
