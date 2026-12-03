@@ -379,10 +379,7 @@ function renderEnvs() {
 
 /* ============ 渲染：代理 ============ */
 function renderProxies() {
-  const isAdmin = !!(state.me && state.me.role === 'admin');
   const hasKey = !!state.extractHasKey;
-  // 平台账号登录后由服务端代取 Key，按钮不再按角色置灰
-  const noKey = false;
   const sel = state.pxSel || new Set();
   const allChecked = state.proxies.length > 0 && state.proxies.every((x) => sel.has(x.id));
 
@@ -440,10 +437,14 @@ function renderProxies() {
     <div class="card" style="padding:16px;margin-bottom:16px">
       <div class="section-title" style="margin-top:0">从云枢提取代理</div>
       <div class="form">
-        ${isAdmin ? `<div class="field">
-          <label>Key（留空则用上次保存的）</label>
-          <input id="px-key" type="password" class="mono" placeholder="在 ip.zyxinxi.com 控制台里" />
-        </div>` : ''}
+        <div class="field full">
+          <label>云枢 Key（每个账号各存各的）</label>
+          <div class="row">
+            <input id="px-key" type="password" class="mono" placeholder="${hasKey ? '已保存，留空则继续用现有的' : '在 ip.zyxinxi.com 控制台里，形如 pk_…'}" style="flex:1" />
+            <button class="btn" data-action="proxy-key-save">${hasKey ? '换一把' : '保存'}</button>
+            ${hasKey ? '<button class="btn danger" data-action="proxy-key-clear">清除</button>' : ''}
+          </div>
+        </div>
         <div class="field">
           <label>数量</label>
           <input id="px-num" type="number" min="1" max="100" value="10" />
@@ -465,16 +466,14 @@ function renderProxies() {
         </div>
         <div class="field full">
           <div class="row">
-            <button class="btn primary" data-action="proxy-extract" ${noKey ? 'disabled' : ''}>提取并添加</button>
+            <button class="btn primary" data-action="proxy-extract" ${hasKey ? '' : 'disabled'}>提取并添加</button>
             <span class="muted" style="font-size:12px">一次最多 100 条，每条带独立会话（出口 IP 固定），直接进下面的列表</span>
           </div>
         </div>
       </div>
-      ${isAdmin
-        ? '<div class="hint" style="margin-top:6px">Key 留空即可：用平台账号登录时自动使用平台（管理员）配置的那把；只有想换一把时才填。</div>'
-        : (hasKey
-          ? '<div class="hint" style="margin-top:6px">已按平台账号自动取到 Key，直接选数量提取即可。</div>'
-          : '<div class="hint" style="margin-top:6px;color:#ffd08a">还没取到 Key：请用平台账号登录（管理员账号也行，在本页填一次即可）。</div>')}
+      ${hasKey
+        ? '<div class="hint" style="margin-top:6px">本账号已保存 Key，直接选数量提取即可。</div>'
+        : '<div class="hint" style="margin-top:6px;color:#ffd08a">还没填云枢 Key：每个账号各填自己的一把，填完保存才能提取代理。</div>'}
       ${state.extractError ? '<div class="hint" style="margin-top:6px;color:#ff9b95">上次提取失败：' + esc(state.extractError) + '</div>' : ''}
       <div class="hint" style="margin-top:6px">
         走云枢的提取接口 <span class="mono">/api/extract</span>，本机要能访问 ip.zyxinxi.com。
@@ -1699,6 +1698,28 @@ document.addEventListener('click', async (ev) => {
       return fpModal(d.profile, d.problems);
     }
 
+    if (action === 'proxy-key-save') {
+      const key = ($('#px-key').value || '').trim();
+      if (!key) return toast('请填写云枢 Key', true);
+      try {
+        await api('/api/proxies/key', { method: 'POST', body: { key } });
+        await loadAll(); render();
+        toast('Key 已保存到本账号');
+      } catch (e) {
+        toast(e.message, true);
+      }
+      return;
+    }
+    if (action === 'proxy-key-clear') {
+      try {
+        await api('/api/proxies/key', { method: 'POST', body: { key: '' } });
+        await loadAll(); render();
+        toast('已清除本账号的 Key');
+      } catch (e) {
+        toast(e.message, true);
+      }
+      return;
+    }
     if (action === 'proxy-extract') {
       const keyEl = $('#px-key');
       const key = keyEl ? keyEl.value.trim() : '';
