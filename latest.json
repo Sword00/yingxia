@@ -1,12 +1,12 @@
 {
-  "version": "0.11.2",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.2/yingxia-v0.11.2.zip",
+  "version": "0.11.3",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.3/yingxia-v0.11.3.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.2/yingxia-v0.11.2.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.2/yingxia-v0.11.2.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.3/yingxia-v0.11.3.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.3/yingxia-v0.11.3.zip"
   ],
-  "size": 233703061,
-  "sha256": "17c4fdbe9da6f1c7155f9a37144395036c63fb30310a481c488b313e31fb672a",
+  "size": 233703211,
+  "sha256": "a475b600725083377d4eb2461a374b1fff07e9e1545cdc72cc36e6d1a8d9b96b",
   "date": "2026-12-03",
-  "notes": "修开户时提取代理仍提示请先填写 Key：批量提取这层把 Key 丢了"
+  "notes": "更新入口独立成左侧「更新」菜单，普通成员账号也能检查并更新"
 }
