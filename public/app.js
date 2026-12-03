@@ -420,6 +420,9 @@ function renderProxies() {
           <div>${esc(p.region || '—')}</div>
           ${p.zip ? `<div class="mono" style="font-size:11.5px;color:#ffd08a">邮编 ${esc(p.zip)}</div>` : ''}
           ${p.isp ? `<div style="font-size:11.5px;color:var(--muted)">${esc(p.isp)}${p.hosting === 1 ? ' · 机房标记' : ''}</div>` : ''}
+          ${p.sticky_minutes
+            ? `<div style="font-size:11.5px;color:#7fd6a0">IP 固定 ${p.sticky_minutes} 分钟</div>`
+            : '<div style="font-size:11.5px;color:#ff9b95">每次请求换 IP · 答题会因 IP 变化作废</div>'}
         </td>
         <td class="mono">${esc(p.exit_ip || '—')}</td>
         <td>${p.latency ? p.latency + ' ms' : '—'}</td>
