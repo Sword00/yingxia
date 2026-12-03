@@ -1,12 +1,12 @@
 {
-  "version": "0.11.0",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.0/yingxia-v0.11.0.zip",
+  "version": "0.11.1",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.1/yingxia-v0.11.1.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.0/yingxia-v0.11.0.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.0/yingxia-v0.11.0.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.1/yingxia-v0.11.1.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.1/yingxia-v0.11.1.zip"
   ],
-  "size": 233702982,
-  "sha256": "e68677c19daabde7fdcf8b2169926d27d57fc03878e6fa2fe89aec0824c5e7dc",
+  "size": 233703058,
+  "sha256": "b934eabdde1d68ea2f931fc0b2709894d913dda42cbe9c3c58b9243e259c1760",
   "date": "2026-12-03",
-  "notes": "云枢 Key 改成每个账号各填一把，代理页填一次就记住；重新接入云枢新版，支持 SOCKS5 与新提取格式"
+  "notes": "修开户时提取代理拿不到 Key：填了云枢 Key 仍然报「请先填写 Key」"
 }
