@@ -1266,7 +1266,7 @@ function batchOpenModal() {
     <div class="hint" style="margin-top:12px">
       会调用平台「批量开户」接口，开成功后每个账号自动建一个环境（带账号、密码、登录页），
       单批最多 500 个。编号接着这个前缀已有的最大号往下排，不会和现有环境撞号。<br />
-      系统画像会在 Windows 10 / 11 之间随机轮换，UA 伪装默认开启（版本号对齐当前主流 Chrome）。
+      系统画像会在 Windows 10 / 11 之间随机轮换；UA 跟随内核原生，版本号自动对齐当前主流 Chrome。
     </div>`, `
       <button class="btn" data-action="close-modal">取消</button>
       <button class="btn primary" data-action="bo-go">开户并建环境</button>`);
