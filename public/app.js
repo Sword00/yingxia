@@ -248,10 +248,12 @@ async function checkUpdate(force) {
   const badge = document.getElementById('up-badge');
   if (badge) {
     const has = state.updateInfo && state.updateInfo.ok && state.updateInfo.hasUpdate;
-    badge.style.display = has ? '' : 'none';
-    if (has) badge.textContent = '新版本 v' + state.updateInfo.latest;
+    // 按钮常驻：有新版就高亮成「更新到 vX.Y.Z」，没有就是普通的「更新」
+    badge.textContent = has ? '更新到 v' + state.updateInfo.latest : '更新';
+    badge.style.borderColor = has ? '#f5a524' : '';
+    badge.style.color = has ? '#ffd08a' : '';
   }
-  if (state.tab === 'settings' || state.tab === 'update') render();
+  if (state.tab === 'settings') render();
   return state.updateInfo;
 }
 
@@ -479,52 +481,6 @@ function renderProxies() {
 }
 
 /* ============ 渲染：设置 ============ */
-function renderUpdate() {
-  const info = state.updateInfo;
-  const latest = info && info.ok
-    ? (info.hasUpdate ? '<span style="color:#ffd08a">v' + esc(info.latest) + '（有新版本）</span>' : 'v' + esc(info.latest) + '（已是最新）')
-    : (info && info.error ? '<span style="color:#ff9b95">检查失败</span>' : '—');
-  return `
-    <div class="section-title" style="margin-top:0">软件更新</div>
-    <div class="card" style="padding:16px">
-      <div class="row" style="justify-content:space-between;padding:4px 0">
-        <span class="muted">当前版本</span><span class="mono">v${esc(state.status.version)}</span>
-      </div>
-      <div class="row" style="justify-content:space-between;padding:4px 0">
-        <span class="muted">最新版本</span><span class="mono">${latest}</span>
-      </div>
-      <div class="row" style="flex-wrap:wrap;margin-top:12px">
-        <button class="btn" data-action="update-check">检查更新</button>
-        ${info && info.hasUpdate
-          ? '<button class="btn primary" data-action="update-now">立即更新到 v' + esc(info.latest) + '</button>'
-          : ''}
-      </div>
-      ${info && info.notes ? '<div class="hint" style="margin-top:8px">更新说明：' + esc(info.notes) + '</div>' : ''}
-      ${info && info.error ? '<div class="hint" style="margin-top:8px;color:#ff9b95">连不上版本服务器：' + esc(info.error) + '</div>' : ''}
-      <div class="hint" style="margin-top:10px">
-        更新只覆盖程序文件，<b>data/ 里的环境、代理、账号原样保留</b>；更新前会自动备份，出问题可以回滚。
-      </div>
-      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
-      <div class="hint" style="margin-bottom:8px">
-        连不上版本服务器时也可以手动更新：选「影匣-vX.Y.Z-绿色版.zip」，只覆盖程序文件。
-      </div>
-      <input type="file" id="up-file" accept=".zip" style="display:none" />
-      <div class="row" style="flex-wrap:wrap">
-        <button class="btn" data-action="update-pick">选择更新包…</button>
-        <button class="btn" data-action="update-apply">从文件更新</button>
-        <button class="btn ghost" data-action="update-rollback">回滚上一版</button>
-      </div>
-      <div class="muted" id="up-name" style="font-size:12px;margin-top:8px">未选择文件</div>
-    </div>
-    <div class="section-title">版本服务器</div>
-    <div class="card" style="padding:16px">
-      <div class="field">
-        <label>清单地址（latest.json）</label>
-        <input class="mono" data-setting="update.manifest" value="${esc(state.settings['update.manifest'] || 'https://yx.zyxinxi.com/fp/latest.json')}" />
-      </div>
-    </div>`;
-}
-
 function renderSettings() {
   const browsers = (state.status.browsers || []).map((b) =>
     `<div class="row" style="padding:6px 0">
@@ -574,6 +530,28 @@ const browser = await puppeteer.connect({ browserWSEndpoint: wsUrl });`;
           </div>
           <div class="row" style="justify-content:space-between;padding:4px 0">
             <span class="muted">运行中</span><span class="mono">${state.status.running.length} 个</span>
+          </div>
+        </div>
+
+        <div class="section-title">手动更新 / 回滚</div>
+        <div class="card" style="padding:16px">
+          <div class="row" style="justify-content:space-between;padding:4px 0">
+            <span class="muted">当前版本</span><span class="mono">v${esc(state.status.version)}</span>
+          </div>
+          <div class="hint" style="margin:10px 0">
+            平时直接点右上角「更新」即可。连不上版本服务器时，可以在这里选「影匣-vX.Y.Z-绿色版.zip」手动更新，
+            只覆盖程序文件，<b>data/ 原样保留</b>。
+          </div>
+          <input type="file" id="up-file" accept=".zip" style="display:none" />
+          <div class="row" style="flex-wrap:wrap">
+            <button class="btn" data-action="update-pick">选择更新包…</button>
+            <button class="btn" data-action="update-apply">从文件更新</button>
+            <button class="btn ghost" data-action="update-rollback">回滚上一版</button>
+          </div>
+          <div class="muted" id="up-name" style="font-size:12px;margin-top:8px">未选择文件</div>
+          <div class="field" style="margin-top:12px">
+            <label>版本服务器（latest.json）</label>
+            <input class="mono" data-setting="update.manifest" value="${esc(state.settings['update.manifest'] || 'https://yx.zyxinxi.com/fp/latest.json')}" />
           </div>
         </div>
 
@@ -939,7 +917,6 @@ function render() {
   else if (state.tab === 'exts') box.innerHTML = renderExts();
   else if (state.tab === 'users') box.innerHTML = renderUsers();
   else if (state.tab === 'settings') box.innerHTML = renderSettings();
-  else if (state.tab === 'update') box.innerHTML = renderUpdate();
   else box.innerHTML = renderAudit();
 }
 
@@ -1806,9 +1783,24 @@ document.addEventListener('click', async (ev) => {
       el.textContent = '检查中…';
       const r = await checkUpdate(true);
       el.disabled = false;
-      el.textContent = '检查更新';
-      if (r && r.ok) toast(r.hasUpdate ? '发现新版本 v' + r.latest : '已经是最新版本 v' + r.current);
-      else toast('检查失败：' + ((r && r.error) || '未知错误'), true);
+      el.textContent = '更新';
+      if (!r || !r.ok) return toast('检查失败：' + ((r && r.error) || '未知错误'), true);
+      if (!r.hasUpdate) return toast('已经是最新版本 v' + r.current);
+      // 有新版本：直接问要不要更新
+      const note = r.notes ? '\n\n' + r.notes : '';
+      if (!confirm('发现新版本 v' + r.latest + '（当前 v' + r.current + '）。' + note +
+        '\n\n会关掉正在运行的环境，data/ 保留。现在更新？')) return;
+      el.disabled = true;
+      el.textContent = '更新中…';
+      try {
+        const up = await api('/api/update/fetch', { method: 'POST', body: { url: r.url, sha256: r.sha256 } });
+        toast(up.message || '已更新，正在重启…');
+        waitForRestart(up.to);
+      } catch (e) {
+        el.disabled = false;
+        el.textContent = '更新';
+        toast(e.message, true);
+      }
       return;
     }
     if (action === 'update-now') {
