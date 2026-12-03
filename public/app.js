@@ -257,6 +257,27 @@ async function checkUpdate(force) {
   return state.updateInfo;
 }
 
+/** 更新时轮询下载进度，把百分比写到按钮上；返回停止函数 */
+function trackUpdateProgress(btn) {
+  const base = btn ? btn.textContent : '';
+  let stopped = false;
+  const tick = async () => {
+    if (stopped) return;
+    try {
+      const p = await api('/api/update/progress');
+      if (stopped || !btn) return;
+      if (p.phase === 'installing') btn.textContent = '安装中…';
+      else if (p.active && p.total > 0) {
+        const mb = (n) => (n / 1048576).toFixed(1);
+        btn.textContent = p.percent + '% (' + mb(p.got) + '/' + mb(p.total) + 'MB)';
+      } else if (p.active) btn.textContent = '下载中…';
+    } catch { /* 服务在重启时会连不上，忽略 */ }
+    if (!stopped) setTimeout(tick, 400);
+  };
+  tick();
+  return () => { stopped = true; if (btn) btn.textContent = base; };
+}
+
 /** 等新版本起来：轮询 /api/status，版本变了就刷新页面 */
 async function waitForRestart(expect) {
   const box = document.getElementById('up-name');
@@ -1791,32 +1812,18 @@ document.addEventListener('click', async (ev) => {
       if (!confirm('发现新版本 v' + r.latest + '（当前 v' + r.current + '）。' + note +
         '\n\n会关掉正在运行的环境，data/ 保留。现在更新？')) return;
       el.disabled = true;
-      el.textContent = '更新中…';
+      el.textContent = '准备下载…';
+      const stopTrack = trackUpdateProgress(el);
       try {
-        const up = await api('/api/update/fetch', { method: 'POST', body: { url: r.url, sha256: r.sha256 } });
+        const up = await api('/api/update/fetch', { method: 'POST', body: { url: r.url, sha256: r.sha256, size: r.size } });
+        stopTrack();
         toast(up.message || '已更新，正在重启…');
         waitForRestart(up.to);
       } catch (e) {
+        stopTrack();
         el.disabled = false;
         el.textContent = '更新';
         toast(e.message, true);
-      }
-      return;
-    }
-    if (action === 'update-now') {
-      const info = state.updateInfo;
-      if (!info || !info.ok || !info.hasUpdate) return toast('没有可用的新版本', true);
-      if (!confirm('更新到 v' + info.latest + '？会关掉正在运行的环境（data/ 保留）。')) return;
-      el.disabled = true;
-      el.textContent = '更新中…';
-      try {
-        const r = await api('/api/update/fetch', { method: 'POST', body: { url: info.url, sha256: info.sha256 } });
-        toast(r.message || '已更新，正在重启…');
-        waitForRestart(r.to);
-      } catch (e) {
-        toast(e.message, true);
-        el.disabled = false;
-        el.textContent = '更新失败';
       }
       return;
     }
