@@ -1,19 +1,19 @@
 {
-  "version": "0.12.1",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip",
+  "version": "0.12.2",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2.zip"
   ],
-  "size": 233708605,
-  "sha256": "7b02782fd57f2715ced5fee8100b232a695aff54f2c3d7d4247309944b492362",
+  "size": 233709466,
+  "sha256": "7eebe36b09d4078647997e7e1448f4a3a5e0b079ffd9e7a46b76aa74fbbfe83b",
   "date": "2026-12-03",
-  "notes": "WebRTC 策略改回 default，配合地址改写补丁：不再泄漏真实 IP，也不再被问卷站判成远程桌面环境",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1-patch.zip",
+  "notes": "UA 版本对齐当前主流 Chrome（157），修部分问卷站把环境判成 RD User Emulator 的问题",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.1/yingxia-v0.12.1-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.2/yingxia-v0.12.2-patch.zip"
   ],
-  "patch_size": 449395,
-  "patch_sha256": "ee7de097457f2bf44a8395f1e63d3d7a4a82c52a8331113951b53b16d9cea5d9"
+  "patch_size": 450253,
+  "patch_sha256": "aa34b3693840797efa43263ac10dedfee5c49feca81a21a65b606d1a215562af"
 }
