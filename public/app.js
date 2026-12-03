@@ -422,7 +422,9 @@ function renderProxies() {
           ${p.isp ? `<div style="font-size:11.5px;color:var(--muted)">${esc(p.isp)}${p.hosting === 1 ? ' · 机房标记' : ''}</div>` : ''}
           ${p.sticky_minutes
             ? `<div style="font-size:11.5px;color:#7fd6a0">IP 固定 ${p.sticky_minutes} 分钟</div>`
-            : '<div style="font-size:11.5px;color:#ff9b95">每次请求换 IP · 答题会因 IP 变化作废</div>'}
+            : (p.session_pinned
+              ? '<div style="font-size:11.5px;color:#7fd6a0">会话固定</div>'
+              : '<div style="font-size:11.5px;color:#ff9b95">每次请求换 IP · 答题会因 IP 变化作废</div>')}
         </td>
         <td class="mono">${esc(p.exit_ip || '—')}</td>
         <td>${p.latency ? p.latency + ' ms' : '—'}</td>
@@ -479,6 +481,14 @@ function renderProxies() {
         <div class="field">
           <label>国家（可选，两位字母）</label>
           <input id="px-cc" class="mono" placeholder="us / de / jp" maxlength="2" />
+        </div>
+        <div class="field">
+          <label>线路</label>
+          <select id="px-zone">
+            <option value="upro" selected>udealproxy（住宅为主）</option>
+            <option value="dc">Bright Data（机房为主）</option>
+            <option value="">自动（按权重）</option>
+          </select>
         </div>
         <div class="field full">
           <div class="row">
@@ -1725,10 +1735,12 @@ document.addEventListener('click', async (ev) => {
       const key = keyEl ? keyEl.value.trim() : '';
       const num = Number($('#px-num').value) || 10;
       const country = $('#px-cc').value.trim().toLowerCase();
+      const zoneEl = $('#px-zone');
+      const zone = zoneEl ? zoneEl.value : 'upro';
       el.disabled = true;
       el.textContent = '提取中…';
       try {
-        const r = await api('/api/proxies/extract', { method: 'POST', body: { key, num, country } });
+        const r = await api('/api/proxies/extract', { method: 'POST', body: { key, num, country, zone } });
         state.extractError = '';
         await loadAll(); render();
         toast(r.message || ('已添加 ' + r.count + ' 条代理'));
