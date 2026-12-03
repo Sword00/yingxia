@@ -1,19 +1,19 @@
 {
-  "version": "0.12.4",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4.zip",
+  "version": "0.12.5",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5.zip"
   ],
-  "size": 233711447,
-  "sha256": "b2f9bd9ad9e51d6d02ee6155c8ffeb496b88fb73ab133fdfaf368da5e9d85a78",
+  "size": 233712027,
+  "sha256": "d922d329f7796d524e60c2192cd4e0311443c6ce1cca051fe25cf3c8d956d3fd",
   "date": "2026-12-03",
-  "notes": "代理页标出 IP 是否固定：每次换 IP 的代理会让答题因「返回IP不匹配」作废",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4-patch.zip",
+  "notes": "接云枢新文档：代理提取支持线路选择，默认走 udealproxy（zone-upro）",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.4/yingxia-v0.12.4-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.5/yingxia-v0.12.5-patch.zip"
   ],
-  "patch_size": 452230,
-  "patch_sha256": "a82ebfc81ee2863341762239823e326e689a88b4db4d1dedf0a847299a8714d8"
+  "patch_size": 452807,
+  "patch_sha256": "0bea8401da780995991fe5c5792bdaf5427935eba20b6f30f00a42dc33d16a37"
 }
