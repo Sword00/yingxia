@@ -1,19 +1,19 @@
 {
-  "version": "0.11.8",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.8/yingxia-v0.11.8.zip",
+  "version": "0.11.9",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.8/yingxia-v0.11.8.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.8/yingxia-v0.11.8.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9.zip"
   ],
-  "size": 233705669,
-  "sha256": "391a5ad3098b21bfc7d676c572131ca789ed50aae4b6322336cba9794bfa9caa",
+  "size": 233706073,
+  "sha256": "cc4257be8f3e1dba06d253921c70526733310e21bc20259e784416d9c6948066",
   "date": "2026-12-03",
-  "notes": "更新改成增量包：只下载程序文件（约 0.4MB），不再每次重下 220MB 全量包",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.8/yingxia-v0.11.8-patch.zip",
+  "notes": "WebRTC 改回默认策略，SDP 和真浏览器一致；注入的 getter 伪装成 [native code]，消除 JS 篡改痕迹",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.8/yingxia-v0.11.8-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.8/yingxia-v0.11.8-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9-patch.zip"
   ],
-  "patch_size": 446466,
-  "patch_sha256": "5c4277060e926550ef0e4b82c7468564ba4ce8ea3a7cd90b2f8b4a58bcb3e5d4"
+  "patch_size": 446868,
+  "patch_sha256": "3cee421a245b77fd7233be9413fca61cf782af9806b6906871299d6eedd5f773"
 }
