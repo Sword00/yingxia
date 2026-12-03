@@ -266,7 +266,8 @@ function trackUpdateProgress(btn) {
     try {
       const p = await api('/api/update/progress');
       if (stopped || !btn) return;
-      if (p.phase === 'installing') btn.textContent = '安装中…';
+      if (p.phase === 'probing') btn.textContent = '测速中…';
+      else if (p.phase === 'installing') btn.textContent = '安装中…';
       else if (p.active && p.total > 0) {
         const mb = (n) => (n / 1048576).toFixed(1);
         btn.textContent = p.percent + '% (' + mb(p.got) + '/' + mb(p.total) + 'MB)';
