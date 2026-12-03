@@ -1,6 +1,6 @@
 {
   "name": "yingxia",
-  "version": "0.12.9",
+  "version": "0.12.10",
   "private": true,
   "description": "影匣：本地多环境浏览器工作台（环境隔离 + 代理转发 + 指纹画像 + AdsPower 兼容 Local API）",
   "main": "server.js",
