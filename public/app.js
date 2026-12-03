@@ -1242,6 +1242,14 @@ function batchOpenModal() {
         <label>提取国家（自动提取时用）</label>
         <input id="bo-cc" class="mono" value="us" placeholder="us / de / jp" maxlength="2" />
       </div>
+      <div class="field">
+        <label>IP 线路（自动提取时用）</label>
+        <select id="bo-zone">
+          <option value="upro" selected>udealproxy（住宅为主）</option>
+          <option value="dc">Bright Data（机房为主）</option>
+          <option value="">自动（按权重）</option>
+        </select>
+      </div>
       <div class="field full">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
           <input type="checkbox" id="bo-align" checked style="width:auto" />
@@ -1468,6 +1476,7 @@ document.addEventListener('click', async (ev) => {
         email: $('#bo-email').value.trim(),
         proxy_mode: $('#bo-px').value,
         proxy_country: ($('#bo-cc') && $('#bo-cc').value.trim()) || 'us',
+        proxy_zone: ($('#bo-zone') && $('#bo-zone').value) || '',
         align_geo: $('#bo-align').checked,
         auto_start: $('#bo-autostart').checked,
       };
