@@ -971,7 +971,7 @@ function refreshSelBar() {
 
 function openModal(title, bodyHtml, footerHtml) {
   $('#modal-root').innerHTML = `
-    <div class="mask" data-mask>
+    <div class="mask">
       <div class="modal">
         <header>${esc(title)}<button class="x" data-action="close-modal">×</button></header>
         <div class="body">${bodyHtml}</div>
@@ -1314,10 +1314,9 @@ document.addEventListener('click', async (ev) => {
   }
 
   const el = ev.target.closest('[data-action]');
-  if (!el) {
-    if (ev.target.matches('[data-mask]')) closeModal();
-    return;
-  }
+  // 点遮罩不关闭：只有右上角 × 和「取消 / 关闭」按钮才关，
+  // 免得填了一半的表单被误触清空
+  if (!el) return;
   const action = el.dataset.action;
   const id = el.dataset.id;
 
