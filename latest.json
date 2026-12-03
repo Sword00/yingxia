@@ -1,19 +1,19 @@
 {
-  "version": "0.11.9",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9.zip",
+  "version": "0.12.0",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0.zip"
   ],
-  "size": 233706073,
-  "sha256": "cc4257be8f3e1dba06d253921c70526733310e21bc20259e784416d9c6948066",
+  "size": 233708668,
+  "sha256": "f58af537da1813c7c2a250e0b633ff4f535dcce813197b56d17dc3e433f84128",
   "date": "2026-12-03",
-  "notes": "WebRTC 改回默认策略，SDP 和真浏览器一致；注入的 getter 伪装成 [native code]，消除 JS 篡改痕迹",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9-patch.zip",
+  "notes": "WebRTC 候选和 getStats 统一改写成代理出口 IP，不再泄漏真实公网/内网地址",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.11.9/yingxia-v0.11.9-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.0/yingxia-v0.12.0-patch.zip"
   ],
-  "patch_size": 446868,
-  "patch_sha256": "3cee421a245b77fd7233be9413fca61cf782af9806b6906871299d6eedd5f773"
+  "patch_size": 449457,
+  "patch_sha256": "bdf59465453f8c5ad0958de9b52eb9b0499800a97f9bd5c6e0b649e179ddae9b"
 }
