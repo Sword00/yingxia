@@ -491,6 +491,12 @@ function renderProxies() {
           </select>
         </div>
         <div class="field full">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="px-resi" checked style="width:auto" />
+            只要住宅 IP（提取时自动过滤机房/云主机）
+          </label>
+        </div>
+        <div class="field full">
           <div class="row">
             <button class="btn primary" data-action="proxy-extract" ${hasKey ? '' : 'disabled'}>提取并添加</button>
             <span class="muted" style="font-size:12px">一次最多 100 条，每条带独立会话（出口 IP 固定），直接进下面的列表</span>
@@ -1252,6 +1258,12 @@ function batchOpenModal() {
       </div>
       <div class="field full">
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" id="bo-resi" checked style="width:auto" />
+          只要住宅 IP（自动提取时过滤机房/云主机）
+        </label>
+      </div>
+      <div class="field full">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
           <input type="checkbox" id="bo-align" checked style="width:auto" />
           按代理出口 IP 对齐语言和时区
         </label>
@@ -1477,6 +1489,7 @@ document.addEventListener('click', async (ev) => {
         proxy_mode: $('#bo-px').value,
         proxy_country: ($('#bo-cc') && $('#bo-cc').value.trim()) || 'us',
         proxy_zone: ($('#bo-zone') && $('#bo-zone').value) || '',
+        residential: $('#bo-resi') ? $('#bo-resi').checked : true,
         align_geo: $('#bo-align').checked,
         auto_start: $('#bo-autostart').checked,
       };
@@ -1750,10 +1763,12 @@ document.addEventListener('click', async (ev) => {
       const country = $('#px-cc').value.trim().toLowerCase();
       const zoneEl = $('#px-zone');
       const zone = zoneEl ? zoneEl.value : 'upro';
+      const resiEl = $('#px-resi');
+      const residential = resiEl ? resiEl.checked : true;
       el.disabled = true;
-      el.textContent = '提取中…';
+      el.textContent = residential ? '提取并检测中…' : '提取中…';
       try {
-        const r = await api('/api/proxies/extract', { method: 'POST', body: { key, num, country, zone } });
+        const r = await api('/api/proxies/extract', { method: 'POST', body: { key, num, country, zone, residential } });
         state.extractError = '';
         await loadAll(); render();
         toast(r.message || ('已添加 ' + r.count + ' 条代理'));
