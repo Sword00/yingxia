@@ -1,19 +1,19 @@
 {
-  "version": "0.12.12",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12.zip",
+  "version": "0.12.13",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13.zip"
   ],
-  "size": 233714461,
-  "sha256": "fe229166d51b56a56f4e33e4c6173a5ce37479bfc969501f64778db6d549c9ee",
-  "date": "2026-12-03",
-  "notes": "修正代理 IP 固定判定：sessTime 必须配合 session 才算固定，避免误标导致答题中途换 IP",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12-patch.zip",
+  "size": 233716527,
+  "sha256": "ac8289280ed0f36747c958e23683e036be59ebe28a926654f755526486f437b7",
+  "date": "2026-12-04",
+  "notes": "提取代理时只保留住宅 IP，机房/云主机自动过滤（含 ip-api 漏判兜底）",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.12/yingxia-v0.12.12-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13-patch.zip"
   ],
-  "patch_size": 455241,
-  "patch_sha256": "419f6859c8a2c7289eafaa7499f14c757b50255bafb5b8b0c7abb310d524cba2"
+  "patch_size": 457290,
+  "patch_sha256": "316634187082c071eddced29eb47abaf8b71dd0d839e1a48622e0b9c13481aad"
 }
