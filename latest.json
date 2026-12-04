@@ -1,19 +1,19 @@
 {
-  "version": "0.12.13",
-  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13.zip",
+  "version": "0.12.14",
+  "url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.14/yingxia-v0.12.14.zip",
   "urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.14/yingxia-v0.12.14.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.14/yingxia-v0.12.14.zip"
   ],
-  "size": 233716527,
-  "sha256": "ac8289280ed0f36747c958e23683e036be59ebe28a926654f755526486f437b7",
+  "size": 233738445,
+  "sha256": "11e9171f47ffb9af7ca59ca382de4586b5ff21f3e2035945d6e22960f3395e92",
   "date": "2026-12-04",
-  "notes": "提取代理时只保留住宅 IP，机房/云主机自动过滤（含 ip-api 漏判兜底）",
-  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13-patch.zip",
+  "notes": "新增偏好设置全局页（WebRTC/地理位置/分辨率/六项噪声开关等 20 项，所有环境共用）；修复桌面画像误报触摸点数造成的指纹矛盾",
+  "patch_url": "https://gh-proxy.com/https://github.com/Sword00/yingxia/releases/download/v0.12.14/yingxia-v0.12.14-patch.zip",
   "patch_urls": [
-    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13-patch.zip",
-    "https://github.com/Sword00/yingxia/releases/download/v0.12.13/yingxia-v0.12.13-patch.zip"
+    "https://ghfast.top/https://github.com/Sword00/yingxia/releases/download/v0.12.14/yingxia-v0.12.14-patch.zip",
+    "https://github.com/Sword00/yingxia/releases/download/v0.12.14/yingxia-v0.12.14-patch.zip"
   ],
-  "patch_size": 457290,
-  "patch_sha256": "316634187082c071eddced29eb47abaf8b71dd0d839e1a48622e0b9c13481aad"
+  "patch_size": 479178,
+  "patch_sha256": "a7efa5a6315868d8f3120271349c1187a08c46dc8c2d3ab0ef079271e39e1788"
 }
